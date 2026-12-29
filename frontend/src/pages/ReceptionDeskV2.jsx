@@ -238,7 +238,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
         body: JSON.stringify({
           ...newPatient,
           full_name: newPatient.full_name.trim(),
-          email: newPatient.email.trim().toLowerCase(),
+          email: newPatient.email.trim().toLowerCase() || null,
           phone: newPatient.phone.trim(),
           emergency_contact: newPatient.emergency_contact.trim() || null,
           allergies: newPatient.allergies.trim() || null,
@@ -458,9 +458,8 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
               className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
             />
             <input
-              required
               type="email"
-              placeholder="Email Address *"
+              placeholder="Email (optional ? auto-generated)"
               value={newPatient.email}
               onChange={(e) => setNewPatient({ ...newPatient, email: e.target.value })}
               className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"

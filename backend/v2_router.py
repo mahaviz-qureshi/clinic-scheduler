@@ -379,7 +379,7 @@ class DoctorLeaveCreateInput(BaseModel):
 
 class PatientCreateInput(BaseModel):
     full_name: str = Field(..., min_length=2, max_length=120)
-    email: str = Field(..., min_length=5, max_length=150)
+    email: Optional[str] = Field(default=None, max_length=150)
     password: Optional[str] = Field(default=None, min_length=8, max_length=128)
     dob: date
     phone: str = Field(..., min_length=7, max_length=30)
@@ -902,7 +902,19 @@ def create_patient(
     payload: PatientCreateInput,
     actor: dict = Depends(require_roles("admin", "receptionist")),
 ):
-    email_clean = payload.email.strip().lower()
+    raw_email = (payload.email or "").strip().lower()
+    auto_email = False
+    if raw_email:
+        if len(raw_email) < 5 or "@" not in raw_email or "." not in raw_email.split("@", 1)[-1]:
+            raise HTTPException(
+                status_code=400,
+                detail="Enter a valid email address or leave email blank.",
+            )
+        email_clean = raw_email
+    else:
+        phone_digits = "".join(ch for ch in payload.phone if ch.isdigit())[-6:] or "000000"
+        email_clean = f"pt-{phone_digits}-{secrets.token_hex(4)}@walkin.clinic.invalid"
+        auto_email = True
     raw_password = payload.password or secrets.token_urlsafe(12)
     with get_conn() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
@@ -937,6 +949,7 @@ def create_patient(
                     "patient_id": u["user_id"],
                     "full_name": u["full_name"],
                     "email": u["email"],
+                    "auto_email": auto_email,
                     "phone": payload.phone.strip(),
                     "dob": payload.dob.isoformat(),
                     "blood_group": payload.blood_group,
