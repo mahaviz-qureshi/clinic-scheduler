@@ -28,6 +28,9 @@ app = FastAPI(
     description="Database-first FastAPI backend powered by Neon PostgreSQL 16 (3NF, btree_gist, PL/pgSQL, RBAC).",
     version="1.0.0",
 )
+from backend.v2_router import router as v2_router
+
+app.include_router(v2_router)
 
 cors_origins = [
     o.strip()
