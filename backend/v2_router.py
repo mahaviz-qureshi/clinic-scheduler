@@ -2343,3 +2343,23 @@ def rbac_demo_v2(
             }
         finally:
             cur.close()
+
+
+@router.get("/meta/badges")
+def get_sidebar_badges(user: dict = Depends(get_current_user)):
+    with get_conn() as conn:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            print_cnt = 0
+            doctor_cnt = 0
+            if user["role"] in ("receptionist", "admin"):
+                cur.execute(
+                    "SELECT COUNT(*) AS cnt FROM medical_records WHERE prescription_printed_at IS NULL;"
+                )
+                print_cnt = int(cur.fetchone()["cnt"])
+            if user["role"] == "doctor":
+                cur.execute(
+                    "SELECT COUNT(*) AS cnt FROM appointments WHERE doctor_id = %s AND status = 'scheduled';",
+                    (user["user_id"],),
+                )
+                doctor_cnt = int(cur.fetchone()["cnt"])
+            return {"print": print_cnt, "doctor": doctor_cnt}

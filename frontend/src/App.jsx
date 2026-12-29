@@ -65,23 +65,11 @@ export default function App() {
       .then(setHealth)
       .catch(() => setHealth({ status: "error" }));
 
-    const role = getStoredAuth()?.user?.role;
-    const uid = getStoredAuth()?.user?.user_id;
-    if (role === "receptionist" || role === "admin") {
-      apiFetch("/api/v2/workflow/print-queue?only_unprinted=true&limit=200")
-        .then((rows) => setBadges((prev) => ({ ...prev, print: rows?.length || 0 })))
-        .catch(() => {});
-    }
-    if (role === "doctor" && uid) {
-      apiFetch(`/api/v2/workflow/doctor/${uid}/queue?limit=200`)
-        .then((rows) =>
-          setBadges((prev) => ({
-            ...prev,
-            doctor: (rows || []).filter((r) => r.status === "scheduled").length,
-          }))
-        )
-        .catch(() => {});
-    }
+    apiFetch("/api/v2/meta/badges")
+      .then((res) =>
+        setBadges({ print: res?.print || 0, doctor: res?.doctor || 0 })
+      )
+      .catch(() => {});
   };
 
   useEffect(() => {

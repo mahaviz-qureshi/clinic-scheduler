@@ -5,6 +5,7 @@ Uses pwdlib (Argon2id) for password hashing and PyJWT (HS256) for access/refresh
 
 import json
 import os
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Optional
 
@@ -26,6 +27,9 @@ REFRESH_TOKEN_DAYS = int(os.getenv("REFRESH_TOKEN_DAYS", "7"))
 
 password_hasher = PasswordHash.recommended()
 bearer_scheme = HTTPBearer(auto_error=False)
+
+_USER_CACHE = {}
+_USER_CACHE_TTL = int(os.getenv("USER_CACHE_TTL_SECONDS", "30"))
 
 
 def _get_jwt_secret() -> str:
@@ -126,6 +130,11 @@ def get_current_user(
             detail="Invalid user identifier in token.",
         )
 
+    now_mono = time.monotonic()
+    cached = _USER_CACHE.get(user_id)
+    if cached and (now_mono - cached[0]) < _USER_CACHE_TTL:
+        return cached[1]
+
     with get_conn() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
             cur.execute(
@@ -139,11 +148,14 @@ def get_current_user(
             user = cur.fetchone()
 
     if not user or not user["is_active"]:
+        _USER_CACHE.pop(user_id, None)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Account not found or deactivated.",
         )
-    return dict(user)
+    user_dict = dict(user)
+    _USER_CACHE[user_id] = (now_mono, user_dict)
+    return user_dict
 
 
 def require_roles(*allowed_roles: str) -> Callable:
