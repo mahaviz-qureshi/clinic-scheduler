@@ -149,9 +149,9 @@ export function todayPKT() {
 export const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 export const VISIT_TYPE_META = {
-  scheduled: { label: "Scheduled", cls: "bg-pink-50 text-pink-700 border-pink-200" },
-  walk_in: { label: "Walk-In", cls: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200" },
-  follow_up: { label: "Follow-Up", cls: "bg-pink-50 text-pink-700 border-pink-200" },
+  scheduled: { label: "Scheduled", cls: "bg-[#f2f6f4] text-[#2f564b] border-[#cfe0d8]" },
+  walk_in: { label: "Walk-In", cls: "bg-[#f4f1ec] text-[#554d41] border-[#ddd6ca]" },
+  follow_up: { label: "Follow-Up", cls: "bg-[#f2f6f4] text-[#2f564b] border-[#cfe0d8]" },
   emergency: { label: "Emergency", cls: "bg-red-50 text-red-700 border-red-200" },
 };
 
@@ -164,8 +164,8 @@ export const PAYMENT_METHODS = [
 ];
 
 export const ROLE_META = {
-  admin: { label: "Admin / Owner", badge: "bg-pink-800 text-white border-pink-700" },
+  admin: { label: "Admin / Owner", badge: "bg-[#26453c] text-white border-[#2f564b]" },
   doctor: { label: "Doctor", badge: "bg-emerald-50 text-emerald-700 border-emerald-200" },
   receptionist: { label: "Receptionist", badge: "bg-amber-50 text-amber-700 border-amber-200" },
-  patient: { label: "Patient", badge: "bg-pink-50 text-pink-700 border-pink-200" },
+  patient: { label: "Patient", badge: "bg-[#f2f6f4] text-[#2f564b] border-[#cfe0d8]" },
 };

@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-pink-50 text-slate-900 antialiased;
+    @apply bg-[#f2f6f4] text-slate-900 antialiased;
   }
 }
 
@@ -13,25 +13,25 @@
 }
 
 ::selection {
-  background-color: #fbcfe8;
-  color: #500724;
+  background-color: #cfe0d8;
+  color: #1f352e;
 }
 
 .clinic-bg-hero {
   background:
-    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.95), transparent 45%),
-    radial-gradient(circle at 90% 18%, rgba(251, 207, 232, 0.55), transparent 48%),
-    linear-gradient(180deg, #fff9fb 0%, #fff1f6 52%, #fce7f3 100%);
+    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.96), transparent 45%),
+    radial-gradient(circle at 90% 18%, rgba(207, 224, 216, 0.55), transparent 48%),
+    linear-gradient(180deg, #fafbf9 0%, #f2f6f4 52%, #e4ede8 100%);
 }
 
 .clinic-bg-sidebar {
-  background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 55%, #f9a8d4 100%);
+  background: linear-gradient(180deg, #eef3f0 0%, #e1ebe5 55%, #d2e1d9 100%);
 }
 
 .clinic-bg-tv {
-  background-color: #fff5f8;
+  background-color: #f2f6f4;
   background-image:
-    linear-gradient(160deg, rgba(255, 245, 248, 0.86) 0%, rgba(252, 231, 243, 0.80) 55%, rgba(251, 207, 232, 0.72) 100%),
+    linear-gradient(160deg, rgba(247, 250, 248, 0.88) 0%, rgba(242, 246, 244, 0.82) 55%, rgba(228, 237, 232, 0.76) 100%),
     url("/clinic-hero.jpg");
   background-size: cover;
   background-position: center;
@@ -40,8 +40,8 @@
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.25);
-  border-color: #db2777 !important;
+  box-shadow: 0 0 0 3px rgba(61, 107, 94, 0.20);
+  border-color: #3d6b5e !important;
 }
 
 @media print {

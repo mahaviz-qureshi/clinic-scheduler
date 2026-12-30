@@ -83,16 +83,16 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
       {/* Top KPI Cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-6">
         {[
-          { label: "Patients", val: Number(kpis.total_patients || 0).toLocaleString(), icon: Users, cls: "text-pink-600" },
-          { label: "Doctors", val: Number(kpis.total_doctors || 0).toLocaleString(), icon: Stethoscope, cls: "text-pink-600" },
-          { label: "Total Appts", val: Number(kpis.total_appointments || 0).toLocaleString(), icon: CalendarDays, cls: "text-fuchsia-600" },
+          { label: "Patients", val: Number(kpis.total_patients || 0).toLocaleString(), icon: Users, cls: "text-[#3d6b5e]" },
+          { label: "Doctors", val: Number(kpis.total_doctors || 0).toLocaleString(), icon: Stethoscope, cls: "text-[#3d6b5e]" },
+          { label: "Total Appts", val: Number(kpis.total_appointments || 0).toLocaleString(), icon: CalendarDays, cls: "text-[#6d6355]" },
           { label: "Scheduled", val: Number(kpis.scheduled_appointments || 0).toLocaleString(), icon: Clock, cls: "text-amber-600" },
           { label: "Collected", val: formatPKR(kpis.total_collected_revenue, currency), icon: Banknote, cls: "text-emerald-700" },
           { label: "Pending", val: formatPKR(kpis.total_pending_revenue, currency), icon: TrendingUp, cls: "text-red-700" },
         ].map((k) => {
           const Icon = k.icon;
           return (
-            <div key={k.label} className="rounded-2xl border border-pink-200/80 bg-white p-4 shadow-sm">
+            <div key={k.label} className="rounded-2xl border border-[#cfe0d8]/80 bg-white p-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold uppercase text-slate-500">{k.label}</span>
                 <Icon className={`h-4 w-4 ${k.cls}`} />
@@ -105,10 +105,10 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
 
       {/* Department Revenue & Peak Hours */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <div className="rounded-2xl border border-pink-200/80 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#cfe0d8]/80 bg-white p-5 shadow-sm">
           <div className="mb-4 flex items-center justify-between">
             <h3 className="text-sm font-bold text-slate-900">Department Performance</h3>
-            <button onClick={loadAnalytics} className="text-xs font-semibold text-pink-700 hover:underline inline-flex items-center gap-1">
+            <button onClick={loadAnalytics} className="text-xs font-semibold text-[#2f564b] hover:underline inline-flex items-center gap-1">
               <RefreshCw className="h-3 w-3" /> Refresh
             </button>
           </div>
@@ -122,8 +122,8 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
                     <span className="text-slate-800">{getDeptName(d)}</span>
                     <span className="tabular-nums text-slate-600">{formatPKR(rev, currency)}</span>
                   </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-pink-100/70">
-                    <div className="h-full rounded-full bg-pink-600" style={{ width: `${pct}%` }} />
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#e4ede8]/70">
+                    <div className="h-full rounded-full bg-[#3d6b5e]" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
               );
@@ -131,7 +131,7 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-pink-200/80 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-[#cfe0d8]/80 bg-white p-5 shadow-sm">
           <h3 className="mb-4 text-sm font-bold text-slate-900">Peak Booking Hours (PKT)</h3>
           <div className="flex h-48 items-end gap-2 pt-4">
             {hours.map((h, i) => {
@@ -142,7 +142,7 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
                   <span className="text-[10px] font-semibold tabular-nums text-slate-500">{cnt}</span>
                   <div className="flex h-36 w-full items-end">
                     <div
-                      className="w-full rounded-t-md bg-pink-800 transition-all hover:bg-pink-600"
+                      className="w-full rounded-t-md bg-[#26453c] transition-all hover:bg-[#3d6b5e]"
                       style={{ height: `${pct}%` }}
                     />
                   </div>
@@ -155,8 +155,8 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
       </div>
 
       {/* Window Function Leaderboard */}
-      <div className="rounded-2xl border border-pink-200/80 bg-white shadow-sm">
-        <div className="flex items-center gap-2 border-b border-pink-200/80 px-5 py-3.5">
+      <div className="rounded-2xl border border-[#cfe0d8]/80 bg-white shadow-sm">
+        <div className="flex items-center gap-2 border-b border-[#cfe0d8]/80 px-5 py-3.5">
           <Award className="h-4 w-4 text-amber-500" />
           <h3 className="text-sm font-bold text-slate-900">
             Top Doctors — Latest Month (SQL <code>RANK() OVER</code>)
@@ -164,7 +164,7 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-pink-50/60 uppercase text-slate-500">
+            <thead className="bg-[#f2f6f4]/60 uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-2.5">Rank</th>
                 <th className="px-4 py-2.5">Doctor</th>
@@ -172,10 +172,10 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
                 <th className="px-4 py-2.5">Revenue</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-pink-100">
+            <tbody className="divide-y divide-[#e4ede8]">
               {leaders.map((row, idx) => (
-                <tr key={idx} className="hover:bg-pink-50/60">
-                  <td className="px-4 py-2 font-mono font-bold text-pink-700">
+                <tr key={idx} className="hover:bg-[#f2f6f4]/60">
+                  <td className="px-4 py-2 font-mono font-bold text-[#2f564b]">
                     #{row.monthly_revenue_rank ?? idx + 1}
                   </td>
                   <td className="px-4 py-2 font-semibold text-slate-900">{row.doctor_name}</td>
@@ -192,15 +192,15 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
 
       {/* Admin-Only Doctor Payout Split */}
       {isAdmin && payouts.length > 0 && (
-        <div className="rounded-2xl border border-pink-200/80 bg-white shadow-sm">
-          <div className="border-b border-pink-200/80 px-5 py-3.5">
+        <div className="rounded-2xl border border-[#cfe0d8]/80 bg-white shadow-sm">
+          <div className="border-b border-[#cfe0d8]/80 px-5 py-3.5">
             <h3 className="text-sm font-bold text-slate-900">
               Monthly Doctor Payout Split (<code>vw_doctor_payout_monthly</code>)
             </h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-pink-50/60 uppercase text-slate-500">
+              <thead className="bg-[#f2f6f4]/60 uppercase text-slate-500">
                 <tr>
                   <th className="px-4 py-2.5">Doctor</th>
                   <th className="px-4 py-2.5">Paid Visits</th>
@@ -210,9 +210,9 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
                   <th className="px-4 py-2.5">Clinic Share</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-pink-100">
+              <tbody className="divide-y divide-[#e4ede8]">
                 {payouts.map((p) => (
-                  <tr key={p.doctor_id} className="hover:bg-pink-50/60">
+                  <tr key={p.doctor_id} className="hover:bg-[#f2f6f4]/60">
                     <td className="px-4 py-2">
                       <div className="font-semibold text-slate-900">{p.doctor_name}</div>
                       <div className="text-[10px] text-slate-500">{p.department_name}</div>
@@ -220,7 +220,7 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
                     <td className="px-4 py-2 tabular-nums">{p.paid_visits}</td>
                     <td className="px-4 py-2 tabular-nums">{formatPKR(p.gross_collected, currency)}</td>
                     <td className="px-4 py-2 tabular-nums">{p.payout_pct}%</td>
-                    <td className="px-4 py-2 font-bold tabular-nums text-pink-700">
+                    <td className="px-4 py-2 font-bold tabular-nums text-[#2f564b]">
                       {formatPKR(p.doctor_share, currency)}
                     </td>
                     <td className="px-4 py-2 font-bold tabular-nums text-slate-800">
@@ -235,11 +235,11 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
       )}
 
       {/* Live PostgreSQL RBAC Security Lab */}
-      <div className="rounded-2xl border border-pink-200/80 bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-[#cfe0d8]/80 bg-white p-5 shadow-sm">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
-              <ShieldCheck className="h-4 w-4 text-pink-600" />
+              <ShieldCheck className="h-4 w-4 text-[#3d6b5e]" />
               Live PostgreSQL Least-Privilege RBAC Lab (<code>SET LOCAL ROLE</code>)
             </h3>
             <p className="text-xs text-slate-500">
@@ -264,7 +264,7 @@ export default function AnalyticsRbacV2({ currentUser, branding }) {
             <button
               disabled={rbacBusy}
               onClick={() => runRbacTest("clinic_admin")}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-pink-200 bg-pink-100/70 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-pink-200/70"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#cfe0d8] bg-[#e4ede8]/70 px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-[#cfe0d8]/70"
             >
               <ShieldCheck className="h-3.5 w-3.5" /> Test clinic_admin
             </button>

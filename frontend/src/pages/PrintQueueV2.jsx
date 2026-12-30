@@ -48,7 +48,7 @@ export default function PrintQueueV2({ currentUser, branding, onDataChanged }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-pink-200/80 bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#cfe0d8]/80 bg-white p-4 shadow-sm">
         <div>
           <h2 className="text-base font-bold text-slate-900">Prescription Print & Handover Queue</h2>
           <p className="text-xs text-slate-500">
@@ -69,11 +69,11 @@ export default function PrintQueueV2({ currentUser, branding, onDataChanged }) {
               placeholder="Patient, doctor, or Token"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="rounded-lg border border-pink-200 py-1.5 pl-8 pr-3 text-xs"
+              className="rounded-lg border border-[#cfe0d8] py-1.5 pl-8 pr-3 text-xs"
             />
           </form>
 
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-pink-200/80 bg-pink-50/60 px-3 py-1.5 text-xs font-semibold text-slate-700">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#cfe0d8]/80 bg-[#f2f6f4]/60 px-3 py-1.5 text-xs font-semibold text-slate-700">
             <input
               type="checkbox"
               checked={onlyUnprinted}
@@ -84,7 +84,7 @@ export default function PrintQueueV2({ currentUser, branding, onDataChanged }) {
 
           <button
             onClick={() => loadQueue()}
-            className="inline-flex items-center gap-1 rounded-lg border border-pink-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-pink-50/60"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#cfe0d8] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#f2f6f4]/60"
           >
             <RefreshCw className="h-3.5 w-3.5" /> Refresh
           </button>
@@ -98,10 +98,10 @@ export default function PrintQueueV2({ currentUser, branding, onDataChanged }) {
         </div>
       )}
 
-      <div className="rounded-2xl border border-pink-200/80 bg-white shadow-sm">
+      <div className="rounded-2xl border border-[#cfe0d8]/80 bg-white shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-pink-50/60 uppercase text-slate-500">
+            <thead className="bg-[#f2f6f4]/60 uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-2.5">Token</th>
                 <th className="px-4 py-2.5">Patient</th>
@@ -112,7 +112,7 @@ export default function PrintQueueV2({ currentUser, branding, onDataChanged }) {
                 <th className="px-4 py-2.5 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-pink-100">
+            <tbody className="divide-y divide-[#e4ede8]">
               {loading ? (
                 <tr>
                   <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
@@ -127,7 +127,7 @@ export default function PrintQueueV2({ currentUser, branding, onDataChanged }) {
                 </tr>
               ) : (
                 rows.map((row) => (
-                  <tr key={row.record_id} className="hover:bg-pink-50/60">
+                  <tr key={row.record_id} className="hover:bg-[#f2f6f4]/60">
                     <td className="px-4 py-2.5 font-mono font-bold text-slate-900">
                       {row.token_display}
                     </td>
@@ -156,7 +156,7 @@ export default function PrintQueueV2({ currentUser, branding, onDataChanged }) {
                             row.invoice_status === "paid"
                               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                               : row.invoice_status === "void"
-                              ? "border-pink-200/80 bg-pink-100/70 text-slate-500"
+                              ? "border-[#cfe0d8]/80 bg-[#e4ede8]/70 text-slate-500"
                               : "border-amber-200 bg-amber-50 text-amber-700"
                           }`}
                         >
@@ -173,7 +173,7 @@ export default function PrintQueueV2({ currentUser, branding, onDataChanged }) {
                           Handed Over ({row.print_count}x)
                         </span>
                       ) : (
-                        <span className="rounded-full border border-pink-200 bg-pink-50 px-2 py-0.5 font-semibold text-pink-700">
+                        <span className="rounded-full border border-[#cfe0d8] bg-[#f2f6f4] px-2 py-0.5 font-semibold text-[#2f564b]">
                           Ready to Print
                         </span>
                       )}
@@ -181,7 +181,7 @@ export default function PrintQueueV2({ currentUser, branding, onDataChanged }) {
                     <td className="px-4 py-2.5 text-right">
                       <button
                         onClick={() => openFullSlip(row.appointment_id)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-pink-800 px-3 py-1.5 font-semibold text-white hover:bg-pink-900"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#26453c] px-3 py-1.5 font-semibold text-white hover:bg-[#1f352e]"
                       >
                         <Printer className="h-3.5 w-3.5" />
                         {row.prescription_printed_at ? "Reprint" : "Print Rx"}
