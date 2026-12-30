@@ -14,6 +14,7 @@ import {
   Zap,
   ShieldAlert,
   History,
+  Receipt,
   X,
 } from "lucide-react";
 import {
@@ -33,6 +34,14 @@ const STATUS_BADGE = {
   cancelled: "bg-[#e4ede8]/70 text-slate-600 border-[#cfe0d8]/80",
   no_show: "bg-amber-50 text-amber-700 border-amber-200",
 };
+
+const CHECKIN_PAYMENT_METHODS = [
+  { value: "cash", label: "Cash" },
+  { value: "card", label: "Card" },
+  { value: "jazzcash", label: "JazzCash" },
+  { value: "easypaisa", label: "EasyPaisa" },
+  { value: "bank_transfer", label: "Bank Transfer" },
+];
 
 const EMPTY_VITALS = {
   bp_systolic: "",
@@ -96,12 +105,24 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
   const [cancelTarget, setCancelTarget] = useState(null);
   const [cancelReason, setCancelReason] = useState("");
   const [myHistory, setMyHistory] = useState(null);
+  const [clinicSettings, setClinicSettings] = useState(null);
+  const [payMode, setPayMode] = useState("now");
+  const [payMethod, setPayMethod] = useState("cash");
+  const [payRef, setPayRef] = useState("");
+  const [showDiscount, setShowDiscount] = useState(false);
+  const [discountAmount, setDiscountAmount] = useState("");
+  const [discountReason, setDiscountReason] = useState("");
 
   const loadBase = async () => {
     try {
       const reqs = [apiFetch("/api/v2/departments"), apiFetch("/api/v2/doctors")];
       if (!isPatient) reqs.push(apiFetch("/api/v2/patients?limit=60"));
       const [depts, docs, pats] = await Promise.all(reqs);
+      if (canStaffOps) {
+        apiFetch("/api/v2/settings")
+          .then(setClinicSettings)
+          .catch(() => {});
+      }
       const activeDocs = (docs || []).filter((d) => d.is_active !== false);
       setDepartments(depts || []);
       setDoctors(activeDocs);
@@ -189,12 +210,89 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
     ? doctors.filter((d) => String(d.dept_id) === String(selectedDept))
     : doctors;
   const activeDoc = doctors.find((d) => String(d.doctor_id) === String(selectedDoctor));
+  const baseFee = Number(activeDoc?.consultation_fee || 0);
+  const isFollowupApplied = Boolean(followup?.eligible && visitType !== "emergency");
+  const followupDiscount =
+    isFollowupApplied && baseFee > 0
+      ? Math.max(
+          0,
+          Math.min(
+            baseFee,
+            followup.suggested_fee != null
+              ? baseFee - Number(followup.suggested_fee)
+              : (baseFee * Number(followup.discount_pct || 0)) / 100
+          )
+        )
+      : 0;
+  const afterFollowupFee = Math.max(0, baseFee - followupDiscount);
+  const isFreeAfterFollowup = afterFollowupFee <= 0;
+  const parsedDiscount =
+    payMode === "waive"
+      ? afterFollowupFee
+      : Math.max(0, Number(discountAmount) || 0);
+  const clampedManualDiscount = Math.min(afterFollowupFee, parsedDiscount);
+  const netPayable = Math.max(0, afterFollowupFee - clampedManualDiscount);
+  const maxRecPct =
+    clinicSettings?.max_receptionist_discount_pct != null
+      ? Number(clinicSettings.max_receptionist_discount_pct)
+      : null;
+  const maxRecAllowed =
+    maxRecPct != null ? Math.round(afterFollowupFee * maxRecPct) / 100 : null;
+  const isReceptionistCapped =
+    currentUser?.role === "receptionist" &&
+    maxRecAllowed != null &&
+    clampedManualDiscount > maxRecAllowed + 0.001;
+  const needsWaiverReason =
+    canStaffOps &&
+    !isFreeAfterFollowup &&
+    payMode === "waive" &&
+    discountReason.trim().length < 2;
+  const checkoutBlocked = canStaffOps && (isReceptionistCapped || needsWaiverReason);
+
+  const methodLabel =
+    CHECKIN_PAYMENT_METHODS.find((m) => m.value === payMethod)?.label || payMethod;
+
+  const instantBtnLabel = (() => {
+    const prefix = visitType === "emergency" ? "Emergency Token" : "Token";
+    if (!canStaffOps) return `Issue ${visitType === "emergency" ? "Emergency" : "Walk-In"} Token Now`;
+    if (isFreeAfterFollowup) return `Issue Free ${prefix}`;
+    if (payMode === "waive") return `Issue Waived ${prefix}`;
+    if (payMode === "later") return `Issue ${prefix} (Pay Later)`;
+    if (netPayable <= 0) return `Issue Free ${prefix}`;
+    return `Issue ${prefix} & Collect ${formatPKR(netPayable, currency)}`;
+  })();
+
+  const slotHelperText = (() => {
+    if (!canStaffOps) return "";
+    if (isFreeAfterFollowup) return "Clicking a slot books as Free Follow-Up (PKR 0).";
+    if (payMode === "waive") return "Clicking a slot books with fee waived.";
+    if (payMode === "later") return `Clicking a slot books as Pay Later (${formatPKR(netPayable, currency)} due).`;
+    if (netPayable <= 0) return "Clicking a slot books at PKR 0.";
+    return `Clicking a slot books & collects ${formatPKR(netPayable, currency)} via ${methodLabel}.`;
+  })();
 
   const handleBook = async (slot = null) => {
     const pid = isPatient ? currentUser.user_id : Number(selectedPatient);
     if (!pid || !selectedDoctor) {
       setBanner({ type: "error", text: "Please select both a patient and a doctor." });
       return;
+    }
+    if (canStaffOps) {
+      if (isReceptionistCapped) {
+        setBanner({
+          type: "error",
+          text: `Discount exceeds receptionist limit (${maxRecPct}% / ${formatPKR(maxRecAllowed, currency)}). Ask Admin to apply it.`,
+        });
+        return;
+      }
+      if (needsWaiverReason) {
+        setShowDiscount(true);
+        setBanner({
+          type: "error",
+          text: "Please enter a brief reason before waiving the consultation fee.",
+        });
+        return;
+      }
     }
     setBusy(true);
     setBanner(null);
@@ -208,14 +306,37 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
         body.start_time = slot.slot_start;
         body.end_time = slot.slot_end;
       }
+      if (canStaffOps) {
+        body.payment_mode = isFreeAfterFollowup ? "now" : payMode;
+        body.payment_method = payMethod;
+        body.reference_no = payRef.trim();
+        body.discount_amount = payMode === "waive" ? 0 : clampedManualDiscount;
+        body.discount_reason = discountReason.trim();
+      }
       const slip = await apiFetch("/api/v2/appointments", {
         method: "POST",
         body: JSON.stringify(body),
       });
+      let paySummary = "";
+      if (canStaffOps && slip.invoice_id) {
+        const invAmt = Number(slip.invoice_amount ?? 0);
+        if (slip.invoice_status === "paid" && invAmt <= 0) {
+          paySummary = " ? Free / Waived";
+        } else if (slip.invoice_status === "paid") {
+          paySummary = ` ? Paid ${formatPKR(invAmt, currency)} (${methodLabel})`;
+        } else {
+          paySummary = ` ? Due ${formatPKR(slip.balance_due ?? invAmt, currency)}`;
+        }
+      }
       setBanner({
         type: "success",
-        text: `Token ${slip.token_display} issued (${slip.visit_type.replace("_", " ")}) for ${slip.patient_name}.`,
+        text: `Token ${slip.token_display} issued (${slip.visit_type.replace("_", " ")}) for ${slip.patient_name}${paySummary}.`,
       });
+      setDiscountAmount("");
+      setDiscountReason("");
+      setPayRef("");
+      setShowDiscount(false);
+      if (payMode === "waive") setPayMode("now");
       setSlipData(slip);
       await Promise.all([loadAppointments(), loadSlots()]);
       onDataChanged?.();
@@ -654,35 +775,71 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
           )}
         </div>
 
+        {/* Inline Checkout Strip (Staff Only) */}
+        {canStaffOps && activeDoc && (
+          <div className="mt-4 space-y-3 rounded-xl border border-[#cfe0d8] bg-[#f2f6f4] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <Receipt className="h-4 w-4 text-[#3d6b5e]" />
+                <span className="text-xs font-bold text-[#1f352e]">Payment at Check-In</span>
+                {followupDiscount > 0 && <span className="rounded-full border border-[#adc7bb] bg-white px-2 py-0.5 text-[10px] font-semibold text-[#26453c]">−{formatPKR(followupDiscount, currency)} follow-up</span>}
+                {clampedManualDiscount > 0 && <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800">−{formatPKR(clampedManualDiscount, currency)} {payMode === "waive" ? "waived" : "discount"}</span>}
+              </div>
+              <div className="text-right"><span className="text-[11px] text-slate-500">Net Payable: </span><span className="text-sm font-extrabold text-[#1f352e] tabular-nums">{formatPKR(netPayable, currency)}</span></div>
+            </div>
+            {isFreeAfterFollowup ? (
+              <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800">Eligible free follow-up - PKR 0 due. Receipt will be marked <strong>FREE / WAIVED</strong>.</div>
+            ) : (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex rounded-lg border border-[#cfe0d8] bg-white p-0.5">
+                    {[{ id: "now", label: "Pay Now" }, { id: "later", label: "Pay Later" }, { id: "waive", label: "Free / Waive" }].map((opt) => (
+                      <button key={opt.id} type="button" onClick={() => { setPayMode(opt.id); if (opt.id === "waive") setShowDiscount(true); }} className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${payMode === opt.id ? "bg-[#3d6b5e] text-white shadow-sm" : "text-[#1f352e] hover:bg-[#e4ede8]/70"}`}>{opt.label}</button>
+                    ))}
+                  </div>
+                  {payMode !== "waive" && <button type="button" onClick={() => setShowDiscount((v) => !v)} className="text-xs font-semibold text-[#2f564b] hover:underline">{showDiscount ? "Hide Discount" : "+ Discount / Reason"}</button>}
+                </div>
+                {payMode === "now" && netPayable > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {CHECKIN_PAYMENT_METHODS.map((m) => (
+                      <button key={m.value} type="button" onClick={() => { setPayMethod(m.value); if (m.value === "cash") setPayRef(""); }} className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${payMethod === m.value ? "border-[#2f564b] bg-[#2f564b] text-white" : "border-[#cfe0d8] bg-white text-[#1f352e] hover:bg-[#e4ede8]"}`}>{m.label}</button>
+                    ))}
+                    {payMethod !== "cash" && <input type="text" placeholder="Ref / Txn # (optional)" value={payRef} onChange={(e) => setPayRef(e.target.value)} className="ml-1 w-44 rounded-lg border border-[#cfe0d8] bg-white px-2.5 py-1 text-xs" />}
+                  </div>
+                )}
+                {(showDiscount || payMode === "waive") && (
+                  <div className="grid gap-2 rounded-lg border border-[#cfe0d8]/80 bg-white p-3 sm:grid-cols-2">
+                    {payMode !== "waive" && (
+                      <div>
+                        <label className="mb-1 block text-[11px] font-medium text-slate-600">Discount ({currency}){currentUser?.role === "receptionist" && maxRecPct != null && <span className="ml-1 text-slate-400"> (Max {maxRecPct}% / {formatPKR(maxRecAllowed, currency)})</span>}</label>
+                        <input type="number" min="0" max={afterFollowupFee} step="1" placeholder="0" value={discountAmount} onChange={(e) => setDiscountAmount(e.target.value)} className="w-full rounded-lg border border-[#cfe0d8] px-2.5 py-1.5 text-xs" />
+                      </div>
+                    )}
+                    <div className={payMode === "waive" ? "sm:col-span-2" : ""}>
+                      <label className="mb-1 block text-[11px] font-medium text-slate-600">{payMode === "waive" ? "Waiver Reason (required)" : "Reason (optional)"}</label>
+                      <input type="text" placeholder={payMode === "waive" ? "e.g., Staff courtesy, welfare waiver" : "e.g., Senior citizen discount"} value={discountReason} onChange={(e) => setDiscountReason(e.target.value)} className="w-full rounded-lg border border-[#cfe0d8] px-2.5 py-1.5 text-xs" />
+                    </div>
+                    {isReceptionistCapped && <div className="sm:col-span-2 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11px] font-medium text-amber-800">Exceeds receptionist limit ({maxRecPct}% / {formatPKR(maxRecAllowed, currency)}). Lower the discount or use an Admin account.</div>}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        )}
+
         {/* Walk-in/Emergency Action OR Slot Grid */}
         {isInstantToken ? (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#cfe0d8]/80 bg-[#f2f6f4]/60 p-4">
-            <div className="text-xs text-slate-700">
-              <strong>{visitType === "emergency" ? "Emergency Priority Token" : "Walk-In Token"}:</strong>{" "}
-              Automatically finds the next non-overlapping slot today, checks the patient in immediately,
-              and prints an 80mm thermal queue slip.
-            </div>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => handleBook(null)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white disabled:opacity-60 ${
-                visitType === "emergency"
-                  ? "bg-red-600 hover:bg-red-700"
-                  : "bg-[#3d6b5e] hover:bg-[#2f564b]"
-              }`}
-            >
-              <Zap className="h-4 w-4" />
-              {busy ? "Issuing Token…" : `Issue ${visitType === "emergency" ? "Emergency" : "Walk-In"} Token Now`}
-            </button>
+            <div className="text-xs text-slate-700"><strong>{visitType === "emergency" ? "Emergency Priority Token" : "Walk-In Token"}:</strong> Assigns the next open slot today, checks the patient in immediately, and opens a combined 80mm token & receipt slip.</div>
+            <button type="button" disabled={busy || checkoutBlocked} onClick={() => handleBook(null)} className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white disabled:opacity-60 ${visitType === "emergency" ? "bg-red-600 hover:bg-red-700" : "bg-[#3d6b5e] hover:bg-[#2f564b]"}`}><Zap className="h-4 w-4" />{busy ? "Issuing Token…" : instantBtnLabel}</button>
           </div>
         ) : (
           <div className="mt-4">
-            <div className="mb-2 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                <Clock className="h-4 w-4 text-[#3d6b5e]" />
-                Open Slots ({slots.length})
-              </span>
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700"><Clock className="h-4 w-4 text-[#3d6b5e]" />Open Slots ({slots.length})</span>
+                {slotHelperText && <span className="text-[11px] font-medium text-[#2f564b]">{slotHelperText}</span>}
+              </div>
               <button
                 type="button"
                 onClick={() => loadSlots()}
@@ -707,7 +864,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                   <button
                     key={slot.slot_start}
                     type="button"
-                    disabled={busy}
+                    disabled={busy || checkoutBlocked}
                     onClick={() => handleBook(slot)}
                     className="rounded-lg border border-[#cfe0d8] bg-[#f2f6f4] px-2 py-2 text-xs font-semibold text-[#26453c] transition hover:bg-[#3d6b5e] hover:text-white disabled:opacity-50"
                   >

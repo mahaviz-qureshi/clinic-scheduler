@@ -225,6 +225,11 @@ def _build_slip(cur, appointment_id: int, include_notes: bool = False) -> dict:
         refunded_total = _money(cur.fetchone()["refunded"])
         net_paid = paid_total - refunded_total
         inv_amt = _money(slip["invoice_amount"] or 0)
+        cur.execute(
+            "SELECT payment_id, amount, method, reference_no, received_at FROM payments WHERE invoice_id = %s ORDER BY payment_id",
+            (slip["invoice_id"],),
+        )
+        slip["payments"] = [dict(p) for p in cur.fetchall()]
         if slip["invoice_status"] == "paid" and paid_total == 0 and not slip["invoice_items"]:
             slip["paid_total"], slip["balance_due"] = float(inv_amt), 0.0
         elif slip["invoice_status"] == "void":
@@ -232,7 +237,7 @@ def _build_slip(cur, appointment_id: int, include_notes: bool = False) -> dict:
         else:
             slip["paid_total"], slip["balance_due"] = float(net_paid), float(max(Decimal("0.00"), inv_amt - net_paid))
     else:
-        slip["invoice_items"], slip["paid_total"], slip["balance_due"] = [], 0.0, 0.0
+        slip["invoice_items"], slip["payments"], slip["paid_total"], slip["balance_due"] = [], [], 0.0, 0.0
     return slip
 
 
@@ -418,6 +423,11 @@ class AppointmentBookRequest(BaseModel):
     visit_type: str = Field(default="scheduled", pattern=r"^(scheduled|walk_in|follow_up|emergency)$")
     start_time: Optional[datetime] = None
     end_time: Optional[datetime] = None
+    payment_mode: str = Field(default="later", pattern=r"^(now|later|waive)$")
+    payment_method: Optional[str] = Field(default="cash", pattern=PAYMENT_METHODS)
+    reference_no: Optional[str] = Field(default="", max_length=100)
+    discount_amount: float = Field(default=0.0, ge=0)
+    discount_reason: Optional[str] = Field(default="", max_length=200)
 
 
 class CancelRequest(BaseModel):
@@ -1210,6 +1220,11 @@ def book_appointment_v2(
                 status_code=403,
                 detail="Only receptionists or admins can register walk-in or emergency tokens.",
             )
+        if payload.payment_mode != "later" or _money(payload.discount_amount) > Decimal("0.00"):
+            raise HTTPException(
+                status_code=403,
+                detail="Only receptionists or admins can collect payments or apply discounts.",
+            )
 
     with get_conn() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
@@ -1219,6 +1234,70 @@ def book_appointment_v2(
             is_followup_free = bool(followup["eligible"] and visit_type in ("follow_up", "scheduled", "walk_in"))
             if is_followup_free and visit_type == "scheduled":
                 visit_type = "follow_up"
+
+            # Pre-validate consultation fee, follow-up discount & check-in payment before creating slot
+            base_fee = Decimal("0.00")
+            fu_disc = Decimal("0.00")
+            manual_disc = Decimal("0.00")
+            net_due = Decimal("0.00")
+            disc_reason_clean = (payload.discount_reason or "").strip()
+            create_checkin_invoice = user["role"] in ("receptionist", "admin")
+
+            if create_checkin_invoice:
+                cur.execute(
+                    """
+                    SELECT d.consultation_fee
+                    FROM doctors doc
+                    JOIN departments d ON doc.dept_id = d.dept_id
+                    WHERE doc.doctor_id = %s
+                    """,
+                    (payload.doctor_id,),
+                )
+                doc_fee_row = cur.fetchone()
+                if not doc_fee_row:
+                    raise HTTPException(status_code=404, detail="Doctor not found.")
+                base_fee = _money(doc_fee_row["consultation_fee"])
+
+                if is_followup_free and base_fee > Decimal("0.00"):
+                    if followup.get("suggested_fee") is not None:
+                        fu_disc = max(
+                            Decimal("0.00"),
+                            min(base_fee, _money(base_fee - _money(followup["suggested_fee"]))),
+                        )
+                    else:
+                        fu_pct = Decimal(str(followup.get("discount_pct") or 0))
+                        if fu_pct > Decimal("0.00"):
+                            fu_disc = max(
+                                Decimal("0.00"),
+                                min(base_fee, _money(base_fee * fu_pct / Decimal("100"))),
+                            )
+
+                after_fu = max(Decimal("0.00"), base_fee - fu_disc)
+                if payload.payment_mode == "waive":
+                    if after_fu > Decimal("0.00") and len(disc_reason_clean) < 2:
+                        raise HTTPException(
+                            status_code=400,
+                            detail="Please enter a reason for waiving the consultation fee.",
+                        )
+                    manual_disc = after_fu
+                else:
+                    manual_disc = _money(payload.discount_amount)
+                    if manual_disc > after_fu:
+                        raise HTTPException(
+                            status_code=400,
+                            detail=f"Discount exceeds consultation fee (PKR {after_fu}).",
+                        )
+
+                if manual_disc > Decimal("0.00") and user["role"] == "receptionist":
+                    max_pct = Decimal(str(settings["max_receptionist_discount_pct"]))
+                    max_allowed = _money(after_fu * max_pct / Decimal("100"))
+                    if manual_disc > max_allowed:
+                        raise HTTPException(
+                            status_code=403,
+                            detail=f"Discount exceeds receptionist limit ({max_pct}% / PKR {max_allowed}). Ask Admin to apply it.",
+                        )
+
+                net_due = max(Decimal("0.00"), after_fu - manual_disc)
 
             # Plain tuple cursor guarantees row[0] works regardless of OUT parameter name
             tcur = conn.cursor()
@@ -1318,6 +1397,71 @@ def book_appointment_v2(
                 """,
                 (token_code, visit_type, is_followup_free, appt_id),
             )
+            if create_checkin_invoice:
+                cur.execute(
+                    """
+                    INSERT INTO invoices (appointment_id, amount, status)
+                    VALUES (%s, %s, 'unpaid')
+                    ON CONFLICT (appointment_id) DO NOTHING
+                    RETURNING invoice_id
+                    """,
+                    (appt_id, base_fee),
+                )
+                inv_row = cur.fetchone()
+                if inv_row:
+                    invoice_id = int(inv_row["invoice_id"])
+                    cur.execute(
+                        """
+                        INSERT INTO invoice_items (invoice_id, item_type, description, quantity, unit_price, created_by)
+                        VALUES (%s, 'consultation', 'Consultation Fee', 1, %s, %s)
+                        """,
+                        (invoice_id, base_fee, user["user_id"]),
+                    )
+                    if fu_disc > Decimal("0.00"):
+                        fu_pct_label = followup.get("discount_pct", "")
+                        cur.execute(
+                            """
+                            INSERT INTO invoice_items (invoice_id, item_type, description, quantity, unit_price, created_by)
+                            VALUES (%s, 'discount', %s, 1, %s, %s)
+                            """,
+                            (invoice_id, f"Follow-up Discount ({fu_pct_label}%)", -fu_disc, user["user_id"]),
+                        )
+                    if manual_disc > Decimal("0.00"):
+                        label = disc_reason_clean or ("Fee Waiver" if payload.payment_mode == "waive" else "Check-in Discount")
+                        cur.execute(
+                            """
+                            INSERT INTO invoice_items (invoice_id, item_type, description, quantity, unit_price, created_by)
+                            VALUES (%s, 'discount', %s, 1, %s, %s)
+                            """,
+                            (invoice_id, label[:200], -manual_disc, user["user_id"]),
+                        )
+                    if payload.payment_mode == "now" and net_due > Decimal("0.00"):
+                        cur.execute(
+                            """
+                            INSERT INTO payments (invoice_id, amount, method, reference_no, received_by)
+                            VALUES (%s, %s, %s, %s, %s)
+                            RETURNING *
+                            """,
+                            (
+                                invoice_id,
+                                net_due,
+                                payload.payment_method or "cash",
+                                (payload.reference_no or "").strip() or None,
+                                user["user_id"],
+                            ),
+                        )
+                        payment = dict(cur.fetchone())
+                        write_audit_log(
+                            cur,
+                            user["user_id"],
+                            "payment",
+                            payment["payment_id"],
+                            "PAYMENT_RECEIVED",
+                            None,
+                            payment,
+                        )
+                    _recalc_invoice(cur, invoice_id)
+
             write_audit_log(
                 cur,
                 user["user_id"],
@@ -1325,7 +1469,13 @@ def book_appointment_v2(
                 appt_id,
                 "BOOK",
                 None,
-                {"token_code": token_code, "visit_type": visit_type, "is_followup_free": is_followup_free},
+                {
+                    "token_code": token_code,
+                    "visit_type": visit_type,
+                    "is_followup_free": is_followup_free,
+                    "payment_mode": payload.payment_mode if create_checkin_invoice else "later",
+                    "net_due": float(net_due) if create_checkin_invoice else None,
+                },
             )
             return _build_slip(cur, appt_id, include_notes=False)
 
