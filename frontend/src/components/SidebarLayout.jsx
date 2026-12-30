@@ -105,9 +105,12 @@ export default function SidebarLayout({
           const Icon = item.icon;
           const active = activeId === item.id;
           return (
-            <button
+            <a
               key={item.id}
-              onClick={() => {
+              href={item.path || "#"}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
                 onSelect(item.id);
                 setMobileOpen(false);
               }}
@@ -129,7 +132,7 @@ export default function SidebarLayout({
                   )}
                 </>
               )}
-            </button>
+            </a>
           );
         })}
       </nav>

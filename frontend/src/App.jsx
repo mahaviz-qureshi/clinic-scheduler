@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   CalendarDays,
   Stethoscope,
@@ -28,19 +28,87 @@ import BillingDeskV2 from "./pages/BillingDeskV2";
 import AdminSuiteV2 from "./pages/AdminSuiteV2";
 import AnalyticsRbacV2 from "./pages/AnalyticsRbacV2";
 
+const ID_TO_PATH = {
+  reception: "/reception",
+  doctor: "/doctor",
+  print: "/print-queue",
+  billing: "/billing",
+  staff: "/staff",
+  analytics: "/analytics",
+  settings: "/settings",
+  audit: "/audit",
+  leaves: "/leaves",
+  medicines: "/medicines",
+};
+
+const PATH_TO_ID = Object.fromEntries(
+  Object.entries(ID_TO_PATH).map(([id, path]) => [path, id])
+);
+
+function normalizePath(pathname) {
+  if (!pathname || pathname === "/") return "/";
+  const trimmed = pathname.replace(/\/+$/, "").toLowerCase();
+  return trimmed || "/";
+}
+
+function isTvLocation() {
+  return (
+    normalizePath(window.location.pathname) === "/tv" ||
+    new URLSearchParams(window.location.search).get("view") === "tv"
+  );
+}
+
+function navigateTo(path, replace = false) {
+  const current = window.location.pathname + window.location.search;
+  if (current === path) return;
+  window.history[replace ? "replaceState" : "pushState"]({}, "", path);
+}
+
 function defaultRouteForRole(role) {
   if (role === "doctor") return "doctor";
   return "reception";
 }
 
+function allowedIdsForRole(role) {
+  if (role === "patient") return ["reception"];
+  if (role === "receptionist") return ["reception", "print", "billing"];
+  if (role === "doctor") {
+    return ["doctor", "reception", "leaves", "medicines", "analytics"];
+  }
+  if (role === "admin") {
+    return [
+      "reception",
+      "doctor",
+      "print",
+      "billing",
+      "staff",
+      "analytics",
+      "settings",
+      "audit",
+    ];
+  }
+  return [];
+}
+
+function resolveTabForPath(pathname, role) {
+  const clean = normalizePath(pathname);
+  const allowed = allowedIdsForRole(role);
+  const fallback = defaultRouteForRole(role);
+  if (clean === "/" || clean === "/login" || clean === "/dashboard") {
+    return fallback;
+  }
+  const candidate = PATH_TO_ID[clean];
+  if (candidate && allowed.includes(candidate)) return candidate;
+  return fallback;
+}
+
 export default function App() {
-  const [showTV, setShowTV] = useState(
-    () => new URLSearchParams(window.location.search).get("view") === "tv"
-  );
+  const [showTV, setShowTV] = useState(() => isTvLocation());
   const [session, setSession] = useState(() => getStoredAuth());
-  const [activeId, setActiveId] = useState(() =>
-    defaultRouteForRole(getStoredAuth()?.user?.role)
-  );
+  const [activeId, setActiveId] = useState(() => {
+    const auth = getStoredAuth();
+    return resolveTabForPath(window.location.pathname, auth?.user?.role);
+  });
   const [branding, setBranding] = useState({
     clinic_name: "DigiHealth",
     tagline: "Outpatient Consultation & Digital Prescription Center",
@@ -50,10 +118,63 @@ export default function App() {
   const [badges, setBadges] = useState({ print: 0, doctor: 0 });
 
   const user = session?.user || null;
+  const userRoleRef = useRef(user?.role || null);
+  userRoleRef.current = user?.role || null;
+  const pendingPathRef = useRef(null);
+
+  useEffect(() => {
+    if (isTvLocation()) {
+      if (normalizePath(window.location.pathname) !== "/tv") {
+        navigateTo("/tv", true);
+      }
+      return;
+    }
+    const clean = normalizePath(window.location.pathname);
+    if (!userRoleRef.current) {
+      if (clean !== "/" && clean !== "/login") {
+        pendingPathRef.current = clean;
+        navigateTo("/login", true);
+      }
+      return;
+    }
+    const target = resolveTabForPath(clean, userRoleRef.current);
+    setActiveId(target);
+    navigateTo(ID_TO_PATH[target], true);
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      if (isTvLocation()) {
+        setShowTV(true);
+        return;
+      }
+      setShowTV(false);
+      const clean = normalizePath(window.location.pathname);
+      if (!userRoleRef.current) {
+        if (clean !== "/" && clean !== "/login") {
+          pendingPathRef.current = clean;
+          navigateTo("/login", true);
+        }
+        return;
+      }
+      const next = resolveTabForPath(clean, userRoleRef.current);
+      setActiveId(next);
+      if (clean !== ID_TO_PATH[next]) {
+        navigateTo(ID_TO_PATH[next], true);
+      }
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
 
   useEffect(() => {
     onAuthExpired(() => {
+      const currentClean = normalizePath(window.location.pathname);
       setSession(null);
+      if (!isTvLocation() && currentClean !== "/" && currentClean !== "/login") {
+        pendingPathRef.current = currentClean;
+        navigateTo("/login", true);
+      }
     });
     apiFetch("/api/v2/public/branding")
       .then((b) => setBranding((prev) => ({ ...prev, ...b })))
@@ -74,26 +195,51 @@ export default function App() {
 
   useEffect(() => {
     if (!session?.access_token) return;
+    let cancelled = false;
     apiFetch("/api/v2/auth/me")
       .then((res) => {
+        if (cancelled) return;
         if (res?.user) {
-          const next = { ...session, user: res.user };
-          setStoredAuth(next);
-          setSession(next);
+          setSession((prev) => {
+            if (!prev) return prev;
+            const next = { ...prev, user: res.user };
+            setStoredAuth(next);
+            return next;
+          });
+          if (!isTvLocation()) {
+            const target = resolveTabForPath(
+              window.location.pathname,
+              res.user.role
+            );
+            setActiveId(target);
+            navigateTo(ID_TO_PATH[target], true);
+          }
         }
       })
       .catch(() => {
+        if (cancelled) return;
+        const currentClean = normalizePath(window.location.pathname);
         clearStoredAuth();
         setSession(null);
+        if (!isTvLocation()) {
+          if (currentClean !== "/" && currentClean !== "/login") {
+            pendingPathRef.current = currentClean;
+          }
+          navigateTo("/login", true);
+        }
       });
     refreshMeta();
+    return () => {
+      cancelled = true;
+    };
   }, [session?.access_token]);
 
   const navItems = useMemo(() => {
     if (!user?.role) return [];
     const r = user.role;
+    let raw = [];
     if (r === "patient") {
-      return [
+      raw = [
         {
           id: "reception",
           label: "Book Appointment",
@@ -101,9 +247,8 @@ export default function App() {
           icon: CalendarDays,
         },
       ];
-    }
-    if (r === "receptionist") {
-      return [
+    } else if (r === "receptionist") {
+      raw = [
         {
           id: "reception",
           label: "Reception Desk",
@@ -124,9 +269,8 @@ export default function App() {
           icon: Receipt,
         },
       ];
-    }
-    if (r === "doctor") {
-      return [
+    } else if (r === "doctor") {
+      raw = [
         {
           id: "doctor",
           label: "My Patients & Rx",
@@ -159,89 +303,113 @@ export default function App() {
           icon: BarChart2,
         },
       ];
+    } else {
+      raw = [
+        {
+          id: "reception",
+          label: "Reception Desk",
+          subtitle: "Bookings, walk-in tokens, vitals & conflict lab",
+          icon: CalendarDays,
+        },
+        {
+          id: "doctor",
+          label: "Doctor Desk",
+          subtitle: "Consultation queue & digital prescriptions",
+          icon: Stethoscope,
+        },
+        {
+          id: "print",
+          label: "Print Prescriptions",
+          subtitle: "Handover queue & duplicate watermark",
+          icon: Printer,
+          badge: badges.print,
+        },
+        {
+          id: "billing",
+          label: "Billing & Z-Report",
+          subtitle: "Itemized billing, refunds, voids & shift closing",
+          icon: Receipt,
+        },
+        {
+          id: "staff",
+          label: "Staff & Admin",
+          subtitle: "Doctors, receptionists, leaves, meds, settings & audits",
+          icon: Users,
+        },
+        {
+          id: "analytics",
+          label: "Analytics & RBAC Lab",
+          subtitle: "KPIs, payouts & live PostgreSQL RBAC",
+          icon: BarChart2,
+        },
+        {
+          id: "settings",
+          label: "Clinic Settings",
+          subtitle: "White-label branding & business rules",
+          icon: Settings,
+        },
+        {
+          id: "audit",
+          label: "Audit Logs",
+          subtitle: "Immutable database & user action trail",
+          icon: ShieldCheck,
+        },
+      ];
     }
-    return [
-      {
-        id: "reception",
-        label: "Reception Desk",
-        subtitle: "Bookings, walk-in tokens, vitals & conflict lab",
-        icon: CalendarDays,
-      },
-      {
-        id: "doctor",
-        label: "Doctor Desk",
-        subtitle: "Consultation queue & digital prescriptions",
-        icon: Stethoscope,
-      },
-      {
-        id: "print",
-        label: "Print Prescriptions",
-        subtitle: "Handover queue & duplicate watermark",
-        icon: Printer,
-        badge: badges.print,
-      },
-      {
-        id: "billing",
-        label: "Billing & Z-Report",
-        subtitle: "Itemized billing, refunds, voids & shift closing",
-        icon: Receipt,
-      },
-      {
-        id: "staff",
-        label: "Staff & Admin",
-        subtitle: "Doctors, receptionists, leaves, meds, settings & audits",
-        icon: Users,
-      },
-      {
-        id: "analytics",
-        label: "Analytics & RBAC Lab",
-        subtitle: "KPIs, payouts & live PostgreSQL RBAC",
-        icon: BarChart2,
-      },
-      {
-        id: "settings",
-        label: "Clinic Settings",
-        subtitle: "White-label branding & business rules",
-        icon: Settings,
-      },
-      {
-        id: "audit",
-        label: "Audit Logs",
-        subtitle: "Immutable database & user action trail",
-        icon: ShieldCheck,
-      },
-    ];
+    return raw.map((item) => ({ ...item, path: ID_TO_PATH[item.id] }));
   }, [user?.role, badges.print, badges.doctor]);
+
+  const handleSelectTab = (id) => {
+    setActiveId(id);
+    const path = ID_TO_PATH[id];
+    if (path) navigateTo(path);
+  };
+
+  const handleOpenTV = () => {
+    navigateTo("/tv");
+    setShowTV(true);
+  };
+
+  const handleCloseTV = () => {
+    setShowTV(false);
+    if (!userRoleRef.current) {
+      navigateTo("/", true);
+      return;
+    }
+    const target = allowedIdsForRole(userRoleRef.current).includes(activeId)
+      ? activeId
+      : defaultRouteForRole(userRoleRef.current);
+    setActiveId(target);
+    navigateTo(ID_TO_PATH[target], true);
+  };
 
   const handleAuthSuccess = (data) => {
     setStoredAuth(data);
     setSession(data);
-    setActiveId(defaultRouteForRole(data.user.role));
+    const intended = pendingPathRef.current;
+    pendingPathRef.current = null;
+    const target = resolveTabForPath(intended || "/", data.user.role);
+    setActiveId(target);
+    navigateTo(ID_TO_PATH[target], true);
   };
 
   const handleLogout = () => {
     clearStoredAuth();
     setSession(null);
+    setShowTV(false);
+    pendingPathRef.current = null;
+    navigateTo("/", true);
   };
 
   if (showTV) {
-    return (
-      <WaitingRoomTV
-        onBack={() => {
-          setShowTV(false);
-          if (window.location.search.includes("view=tv")) {
-            window.history.replaceState({}, "", window.location.pathname);
-          }
-        }}
-      />
-    );
+    return <WaitingRoomTV onBack={handleCloseTV} />;
   }
 
   if (!user) {
     return (
       <LoginV2
         onAuthSuccess={handleAuthSuccess}
-        onOpenTV={() => setShowTV(true)}
+        onOpenTV={handleOpenTV}
       />
     );
   }
@@ -253,9 +421,9 @@ export default function App() {
       health={health}
       navItems={navItems}
       activeId={activeId}
-      onSelect={setActiveId}
+      onSelect={handleSelectTab}
       onLogout={handleLogout}
-      onOpenTV={() => setShowTV(true)}
+      onOpenTV={handleOpenTV}
     >
       {activeId === "reception" && (
         <ReceptionDeskV2
