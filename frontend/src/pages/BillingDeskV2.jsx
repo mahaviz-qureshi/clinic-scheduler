@@ -27,7 +27,7 @@ import PrintSlipModal from "../components/PrintSlipModal";
 const INV_BADGE = {
   paid: "border-emerald-200 bg-emerald-50 text-emerald-700",
   unpaid: "border-amber-200 bg-amber-50 text-amber-700",
-  void: "border-[#cfe0d8]/80 bg-[#e4ede8]/70 text-slate-500",
+  void: "border-[#c4dcef]/80 bg-[#dbeafe]/70 text-slate-500",
 };
 
 export default function BillingDeskV2({ currentUser, branding, onDataChanged }) {
@@ -275,8 +275,8 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
   return (
     <div className="space-y-5">
       {/* Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#cfe0d8]/80 bg-white px-5 py-3.5 shadow-sm">
-        <div className="inline-flex rounded-xl bg-[#e4ede8]/70 p-1 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#c4dcef]/80 bg-white px-5 py-3.5 shadow-sm">
+        <div className="inline-flex rounded-xl bg-[#dbeafe]/70 p-1 text-xs">
           <button
             onClick={() => setTab("invoices")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 font-semibold transition ${
@@ -309,7 +309,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                 placeholder="Token, patient, or Invoice #"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="rounded-lg border border-[#cfe0d8] py-1.5 pl-8 pr-2.5 text-xs"
+                className="rounded-lg border border-[#c4dcef] py-1.5 pl-8 pr-2.5 text-xs"
               />
             </form>
             <div className="flex gap-1">
@@ -318,7 +318,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                   key={st || "all"}
                   onClick={() => setStatusFilter(st)}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium capitalize ${
-                    statusFilter === st ? "bg-[#26453c] text-white" : "bg-[#e4ede8]/70 text-slate-600 hover:bg-[#cfe0d8]/70"
+                    statusFilter === st ? "bg-[#1e40af] text-white" : "bg-[#dbeafe]/70 text-slate-600 hover:bg-[#c4dcef]/70"
                   }`}
                 >
                   {st || "All"}
@@ -327,7 +327,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
             </div>
             <button
               onClick={() => loadInvoices()}
-              className="rounded-lg border border-[#cfe0d8] bg-white p-1.5 text-slate-700 hover:bg-[#f2f6f4]/60"
+              className="rounded-lg border border-[#c4dcef] bg-white p-1.5 text-slate-700 hover:bg-[#eef9ff]/60"
               title="Refresh"
             >
               <RefreshCw className="h-3.5 w-3.5" />
@@ -339,11 +339,11 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
               type="date"
               value={zDate}
               onChange={(e) => setZDate(e.target.value)}
-              className="rounded-lg border border-[#cfe0d8] px-3 py-1.5 text-xs"
+              className="rounded-lg border border-[#c4dcef] px-3 py-1.5 text-xs"
             />
             <button
               onClick={() => loadZPreview(zDate)}
-              className="rounded-lg border border-[#cfe0d8] bg-white p-1.5 text-slate-700 hover:bg-[#f2f6f4]/60"
+              className="rounded-lg border border-[#c4dcef] bg-white p-1.5 text-slate-700 hover:bg-[#eef9ff]/60"
             >
               <RefreshCw className="h-3.5 w-3.5" />
             </button>
@@ -372,10 +372,10 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
       )}
 
       {tab === "invoices" ? (
-        <div className="rounded-2xl border border-[#cfe0d8]/80 bg-white shadow-sm">
+        <div className="rounded-2xl border border-[#c4dcef]/80 bg-white shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#f2f6f4]/60 uppercase text-slate-500">
+              <thead className="bg-[#eef9ff]/60 uppercase text-slate-500">
                 <tr>
                   <th className="px-4 py-2.5">Invoice</th>
                   <th className="px-4 py-2.5">Token / Patient</th>
@@ -386,7 +386,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                   <th className="px-4 py-2.5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e4ede8]">
+              <tbody className="divide-y divide-[#dbeafe]">
                 {loading ? (
                   <tr>
                     <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
@@ -401,7 +401,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                   </tr>
                 ) : (
                   invoices.map((inv) => (
-                    <tr key={inv.invoice_id} className="hover:bg-[#f2f6f4]/60">
+                    <tr key={inv.invoice_id} className="hover:bg-[#eef9ff]/60">
                       <td className="px-4 py-2.5 font-mono font-bold text-slate-900">
                         #{inv.invoice_id}
                         <div className="font-sans text-[10px] font-normal text-slate-400">
@@ -439,7 +439,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                       <td className="px-4 py-2.5 text-right">
                         <button
                           onClick={() => loadInvoiceDetail(inv.invoice_id)}
-                          className="rounded-lg bg-[#26453c] px-3 py-1.5 font-semibold text-white hover:bg-[#1f352e]"
+                          className="rounded-lg bg-[#1e40af] px-3 py-1.5 font-semibold text-white hover:bg-[#0f172a]"
                         >
                           Manage
                         </button>
@@ -457,12 +457,12 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {[
               { label: "Cash Received", val: zPreview?.summary?.cash_received || 0, cls: "text-emerald-700" },
-              { label: "Card / POS", val: zPreview?.summary?.card_received || 0, cls: "text-[#2f564b]" },
-              { label: "Digital (Wallets/Bank)", val: zPreview?.summary?.digital_received || 0, cls: "text-[#554d41]" },
+              { label: "Card / POS", val: zPreview?.summary?.card_received || 0, cls: "text-[#0369a1]" },
+              { label: "Digital (Wallets/Bank)", val: zPreview?.summary?.digital_received || 0, cls: "text-[#4338ca]" },
               { label: "Total Refunded", val: zPreview?.summary?.total_refunded || 0, cls: "text-red-700" },
               { label: "Expected Cash Drawer", val: expectedCash, cls: "text-slate-900" },
             ].map((k) => (
-              <div key={k.label} className="rounded-2xl border border-[#cfe0d8]/80 bg-white p-4 shadow-sm">
+              <div key={k.label} className="rounded-2xl border border-[#c4dcef]/80 bg-white p-4 shadow-sm">
                 <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
                   {k.label}
                 </div>
@@ -477,10 +477,10 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
             {/* Close Shift Form */}
             <form
               onSubmit={handleCloseZReport}
-              className="space-y-4 rounded-2xl border border-[#cfe0d8]/80 bg-white p-5 shadow-sm lg:col-span-5"
+              className="space-y-4 rounded-2xl border border-[#c4dcef]/80 bg-white p-5 shadow-sm lg:col-span-5"
             >
               <div className="flex items-center gap-2">
-                <Banknote className="h-5 w-5 text-[#3d6b5e]" />
+                <Banknote className="h-5 w-5 text-[#0e7490]" />
                 <div>
                   <h3 className="text-sm font-bold text-slate-900">Close Shift ({zDate})</h3>
                   <p className="text-[11px] text-slate-500">
@@ -500,7 +500,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                   step="0.01"
                   value={countedCash}
                   onChange={(e) => setCountedCash(e.target.value)}
-                  className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-sm font-semibold tabular-nums"
+                  className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-sm font-semibold tabular-nums"
                 />
               </div>
 
@@ -527,26 +527,26 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                 placeholder="Shift handover notes (optional)..."
                 value={zNotes}
                 onChange={(e) => setZNotes(e.target.value)}
-                className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+                className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
               />
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full rounded-xl bg-[#3d6b5e] py-2.5 text-sm font-bold text-white hover:bg-[#2f564b] disabled:opacity-60"
+                className="w-full rounded-xl bg-[#0e7490] py-2.5 text-sm font-bold text-white hover:bg-[#0369a1] disabled:opacity-60"
               >
                 {busy ? "Closing…" : "Submit Daily Z-Report"}
               </button>
             </form>
 
             {/* Recent Closings Table */}
-            <div className="rounded-2xl border border-[#cfe0d8]/80 bg-white shadow-sm lg:col-span-7">
-              <div className="border-b border-[#cfe0d8]/80 px-5 py-3.5">
+            <div className="rounded-2xl border border-[#c4dcef]/80 bg-white shadow-sm lg:col-span-7">
+              <div className="border-b border-[#c4dcef]/80 px-5 py-3.5">
                 <h3 className="text-sm font-bold text-slate-900">Recent Shift Closings</h3>
               </div>
               <div className="max-h-96 overflow-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="sticky top-0 bg-[#f2f6f4]/60 uppercase text-slate-500">
+                  <thead className="sticky top-0 bg-[#eef9ff]/60 uppercase text-slate-500">
                     <tr>
                       <th className="px-4 py-2.5">Date / Staff</th>
                       <th className="px-4 py-2.5">Expected</th>
@@ -555,11 +555,11 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                       <th className="px-4 py-2.5">Card / Digital</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#e4ede8]">
+                  <tbody className="divide-y divide-[#dbeafe]">
                     {(zPreview?.recent_closings || []).map((c) => {
                       const v = Number(c.cash_variance || 0);
                       return (
-                        <tr key={c.closing_id} className="hover:bg-[#f2f6f4]/60">
+                        <tr key={c.closing_id} className="hover:bg-[#eef9ff]/60">
                           <td className="px-4 py-2.5">
                             <div className="font-semibold text-slate-900">{c.closing_date}</div>
                             <div className="text-[10px] text-slate-500">
@@ -597,9 +597,9 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
 
       {/* Invoice Management Modal */}
       {detail && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#cfe0d8]/60 backdrop-blur-sm p-4 sm:items-center">
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#c4dcef]/60 backdrop-blur-sm p-4 sm:items-center">
           <div className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#cfe0d8]/80 bg-[#f2f6f4]/60 px-5 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#c4dcef]/80 bg-[#eef9ff]/60 px-5 py-3.5">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
                   Invoice #{detail.invoice.invoice_id} — {detail.invoice.patient_name}
@@ -611,11 +611,11 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => openPrintSlip(detail.invoice.appointment_id)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#cfe0d8] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#e4ede8]/70"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#c4dcef] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-[#dbeafe]/70"
                 >
                   <Printer className="h-3.5 w-3.5" /> Receipt / Rx
                 </button>
-                <button onClick={() => setDetail(null)} className="rounded-lg p-1 text-slate-400 hover:bg-[#cfe0d8]/70">
+                <button onClick={() => setDetail(null)} className="rounded-lg p-1 text-slate-400 hover:bg-[#c4dcef]/70">
                   <X className="h-5 w-5" />
                 </button>
               </div>
@@ -624,7 +624,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
             <div className="max-h-[78vh] space-y-5 overflow-y-auto p-5 text-xs">
               {/* Totals Strip */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-xl bg-[#f2f6f4]/60 p-3">
+                <div className="rounded-xl bg-[#eef9ff]/60 p-3">
                   <div className="text-[10px] uppercase text-slate-500">Total</div>
                   <div className="text-base font-extrabold tabular-nums">{formatPKR(detail.invoice.amount, currency)}</div>
                 </div>
@@ -645,9 +645,9 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
               {/* Line Items */}
               <div className="space-y-2">
                 <div className="font-bold uppercase tracking-wider text-slate-600">Line Items</div>
-                <div className="overflow-hidden rounded-xl border border-[#cfe0d8]/80">
+                <div className="overflow-hidden rounded-xl border border-[#c4dcef]/80">
                   <table className="w-full text-left">
-                    <thead className="bg-[#f2f6f4]/60 text-[10px] uppercase text-slate-500">
+                    <thead className="bg-[#eef9ff]/60 text-[10px] uppercase text-slate-500">
                       <tr>
                         <th className="px-3 py-2">Type</th>
                         <th className="px-3 py-2">Description</th>
@@ -657,7 +657,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                         <th className="px-3 py-2 text-right"></th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#e4ede8]">
+                    <tbody className="divide-y divide-[#dbeafe]">
                       {(detail.items || []).map((it) => (
                         <tr key={it.item_id}>
                           <td className="px-3 py-2 capitalize text-slate-600">{it.item_type.replace("_", " ")}</td>
@@ -693,7 +693,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                     <select
                       value={itemForm.item_type}
                       onChange={(e) => setItemForm({ ...itemForm, item_type: e.target.value })}
-                      className="rounded-lg border border-[#cfe0d8] px-2.5 py-1.5 sm:col-span-3"
+                      className="rounded-lg border border-[#c4dcef] px-2.5 py-1.5 sm:col-span-3"
                     >
                       <option value="procedure">Procedure</option>
                       <option value="lab_test">Lab Test</option>
@@ -706,7 +706,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                       placeholder="Description (e.g., ECG, Nebulizer)"
                       value={itemForm.description}
                       onChange={(e) => setItemForm({ ...itemForm, description: e.target.value })}
-                      className="rounded-lg border border-[#cfe0d8] px-2.5 py-1.5 sm:col-span-4"
+                      className="rounded-lg border border-[#c4dcef] px-2.5 py-1.5 sm:col-span-4"
                     />
                     <input
                       required
@@ -715,7 +715,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                       placeholder="Qty"
                       value={itemForm.quantity}
                       onChange={(e) => setItemForm({ ...itemForm, quantity: e.target.value })}
-                      className="rounded-lg border border-[#cfe0d8] px-2.5 py-1.5 sm:col-span-1"
+                      className="rounded-lg border border-[#c4dcef] px-2.5 py-1.5 sm:col-span-1"
                     />
                     <input
                       required
@@ -725,12 +725,12 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                       placeholder="Amount"
                       value={itemForm.unit_price}
                       onChange={(e) => setItemForm({ ...itemForm, unit_price: e.target.value })}
-                      className="rounded-lg border border-[#cfe0d8] px-2.5 py-1.5 sm:col-span-2"
+                      className="rounded-lg border border-[#c4dcef] px-2.5 py-1.5 sm:col-span-2"
                     />
                     <button
                       type="submit"
                       disabled={busy}
-                      className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#26453c] px-2.5 py-1.5 font-semibold text-white hover:bg-[#1f352e] sm:col-span-2"
+                      className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#1e40af] px-2.5 py-1.5 font-semibold text-white hover:bg-[#0f172a] sm:col-span-2"
                     >
                       <Plus className="h-3.5 w-3.5" /> Add
                     </button>
@@ -744,7 +744,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
                   <CreditCard className="h-3.5 w-3.5" /> Payments ({detail.payments?.length || 0})
                 </div>
                 {detail.payments?.length > 0 && (
-                  <div className="space-y-1 rounded-xl border border-[#cfe0d8]/80 bg-[#f2f6f4]/60 p-3">
+                  <div className="space-y-1 rounded-xl border border-[#c4dcef]/80 bg-[#eef9ff]/60 p-3">
                     {detail.payments.map((p) => (
                       <div key={p.payment_id} className="flex flex-wrap justify-between gap-2">
                         <span>
@@ -803,7 +803,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
 
               {/* Admin-Only Refund & Void */}
               {isAdmin && (
-                <div className="grid grid-cols-1 gap-4 border-t border-[#cfe0d8]/80 pt-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 border-t border-[#c4dcef]/80 pt-4 sm:grid-cols-2">
                   <form onSubmit={handleRefund} className="space-y-2 rounded-xl border border-amber-200 bg-amber-50/50 p-3">
                     <div className="flex items-center gap-1.5 font-bold text-amber-900">
                       <RotateCcw className="h-3.5 w-3.5" /> Issue Refund (Admin)

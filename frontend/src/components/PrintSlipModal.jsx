@@ -141,19 +141,19 @@ export default function PrintSlipModal({
     Number(currentSlip.balance_due || 0) > 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#cfe0d8]/60 backdrop-blur-sm p-4 sm:items-center">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#c4dcef]/60 backdrop-blur-sm p-4 sm:items-center">
       <div className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
         {/* Toolbar (hidden when printing) */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[#cfe0d8] bg-[#f2f6f4]/70 px-5 py-3">
+        <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[#c4dcef] bg-[#eef9ff]/70 px-5 py-3">
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-lg border border-[#cfe0d8] bg-white p-0.5 text-xs">
+            <div className="inline-flex rounded-lg border border-[#c4dcef] bg-white p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setPrintFormat("a4")}
                 className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition ${
                   printFormat === "a4"
-                    ? "bg-[#2f564b] text-white"
-                    : "text-slate-600 hover:bg-[#e4ede8]/70"
+                    ? "bg-[#0369a1] text-white"
+                    : "text-slate-600 hover:bg-[#dbeafe]/70"
                 }`}
               >
                 <FileText className="h-3.5 w-3.5" /> A4 / A5 Rx
@@ -163,8 +163,8 @@ export default function PrintSlipModal({
                 onClick={() => setPrintFormat("thermal")}
                 className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition ${
                   printFormat === "thermal"
-                    ? "bg-[#2f564b] text-white"
-                    : "text-slate-600 hover:bg-[#e4ede8]/70"
+                    ? "bg-[#0369a1] text-white"
+                    : "text-slate-600 hover:bg-[#dbeafe]/70"
                 }`}
               >
                 <ScrollText className="h-3.5 w-3.5" /> 80mm Thermal
@@ -191,7 +191,7 @@ export default function PrintSlipModal({
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#3d6b5e] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#2f564b]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0e7490] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#0369a1]"
             >
               <Printer className="h-3.5 w-3.5" />
               {allowMarkPrinted && isPrescription && printFormat === "a4"
@@ -203,7 +203,7 @@ export default function PrintSlipModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-[#cfe0d8] bg-white p-1.5 text-slate-500 hover:bg-[#e4ede8]/70"
+              className="rounded-lg border border-[#c4dcef] bg-white p-1.5 text-slate-500 hover:bg-[#dbeafe]/70"
               aria-label="Close print preview"
             >
               <X className="h-4 w-4" />
@@ -273,7 +273,7 @@ export default function PrintSlipModal({
         )}
 
         {/* Printable Document */}
-        <div className="max-h-[75vh] overflow-y-auto bg-[#f2f6f4]/60 p-4 sm:p-6">
+        <div className="max-h-[75vh] overflow-y-auto bg-[#eef9ff]/60 p-4 sm:p-6">
           <div
             id="printable-slip"
             className={`relative mx-auto overflow-hidden rounded-lg border border-slate-300 bg-white text-slate-900 shadow-sm ${
@@ -357,7 +357,7 @@ export default function PrintSlipModal({
                       {clinic.clinic_name}
                     </h2>
                     {clinic.tagline && (
-                      <p className="text-xs font-medium text-[#2f564b]">{clinic.tagline}</p>
+                      <p className="text-xs font-medium text-[#0369a1]">{clinic.tagline}</p>
                     )}
                     <p className="mt-1 text-[11px] text-slate-500">
                       {[clinic.address, clinic.phone, clinic.email].filter(Boolean).join(" • ")}
@@ -580,7 +580,7 @@ export default function PrintSlipModal({
                     <div className="text-[10px] text-slate-400">Physician Signature</div>
                   </div>
                   <div className="flex flex-col items-center justify-center rounded border border-dashed border-slate-300 px-2 py-1.5 text-center">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#2f564b]" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#0369a1]" />
                     <span className="font-mono text-[10px] font-bold text-slate-800">
                       {makeVerificationCode(currentSlip)}
                     </span>
@@ -604,7 +604,7 @@ export default function PrintSlipModal({
 
         {/* Bottom handover action (screen only) */}
         {allowMarkPrinted && isPrescription && (
-          <div className="no-print flex flex-wrap items-center justify-between gap-2 border-t border-[#cfe0d8] bg-[#f2f6f4]/40 px-5 py-3 text-xs text-slate-500">
+          <div className="no-print flex flex-wrap items-center justify-between gap-2 border-t border-[#c4dcef] bg-[#eef9ff]/40 px-5 py-3 text-xs text-slate-500">
             <span>
               {currentSlip.prescription_printed_at
                 ? `First printed: ${formatDateTimePKT(currentSlip.prescription_printed_at)} • Total prints: ${currentSlip.print_count}`
@@ -614,7 +614,7 @@ export default function PrintSlipModal({
               type="button"
               disabled={busy}
               onClick={handleMarkPrintedOnly}
-              className="inline-flex items-center gap-1 font-semibold text-[#2f564b] hover:underline disabled:opacity-60"
+              className="inline-flex items-center gap-1 font-semibold text-[#0369a1] hover:underline disabled:opacity-60"
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
               {alreadyPrintedOnce ? "Log Reprint" : "Mark Handed Over (no print)"}

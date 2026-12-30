@@ -355,7 +355,7 @@ export default function AdminSuiteV2({
   return (
     <div className="space-y-5">
       {visibleTabs.length > 1 && (
-        <div className="flex flex-wrap gap-1.5 rounded-2xl border border-[#cfe0d8]/80 bg-white p-2 shadow-sm">
+        <div className="flex flex-wrap gap-1.5 rounded-2xl border border-[#c4dcef]/80 bg-white p-2 shadow-sm">
           {visibleTabs.map((t) => {
             const Icon = t.icon;
             return (
@@ -367,8 +367,8 @@ export default function AdminSuiteV2({
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                   tab === t.id
-                    ? "bg-[#26453c] text-white"
-                    : "text-slate-600 hover:bg-[#e4ede8]/70"
+                    ? "bg-[#1e40af] text-white"
+                    : "text-slate-600 hover:bg-[#dbeafe]/70"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" /> {t.label}
@@ -400,10 +400,10 @@ export default function AdminSuiteV2({
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             <form
               onSubmit={handleAddDoctor}
-              className="space-y-3 rounded-2xl border border-[#cfe0d8]/80 bg-white p-5 shadow-sm lg:col-span-2"
+              className="space-y-3 rounded-2xl border border-[#c4dcef]/80 bg-white p-5 shadow-sm lg:col-span-2"
             >
               <div className="flex items-center gap-2">
-                <Stethoscope className="h-5 w-5 text-[#3d6b5e]" />
+                <Stethoscope className="h-5 w-5 text-[#0e7490]" />
                 <h3 className="text-sm font-bold text-slate-900">Add Doctor Account & Weekly Shifts</h3>
               </div>
               <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
@@ -412,7 +412,7 @@ export default function AdminSuiteV2({
                   placeholder="Full Name (e.g., Dr. Ayesha Khan)"
                   value={docForm.full_name}
                   onChange={(e) => setDocForm({ ...docForm, full_name: e.target.value })}
-                  className="rounded-lg border border-[#cfe0d8] px-3 py-2"
+                  className="rounded-lg border border-[#c4dcef] px-3 py-2"
                 />
                 <input
                   required
@@ -420,7 +420,7 @@ export default function AdminSuiteV2({
                   placeholder="Email Address"
                   value={docForm.email}
                   onChange={(e) => setDocForm({ ...docForm, email: e.target.value })}
-                  className="rounded-lg border border-[#cfe0d8] px-3 py-2"
+                  className="rounded-lg border border-[#c4dcef] px-3 py-2"
                 />
                 <input
                   required
@@ -429,12 +429,12 @@ export default function AdminSuiteV2({
                   placeholder="Password (min 8 chars)"
                   value={docForm.password}
                   onChange={(e) => setDocForm({ ...docForm, password: e.target.value })}
-                  className="rounded-lg border border-[#cfe0d8] px-3 py-2"
+                  className="rounded-lg border border-[#c4dcef] px-3 py-2"
                 />
                 <select
                   value={docForm.dept_id}
                   onChange={(e) => setDocForm({ ...docForm, dept_id: e.target.value })}
-                  className="rounded-lg border border-[#cfe0d8] px-3 py-2"
+                  className="rounded-lg border border-[#c4dcef] px-3 py-2"
                 >
                   {departments.map((d) => (
                     <option key={d.dept_id} value={d.dept_id}>
@@ -447,13 +447,13 @@ export default function AdminSuiteV2({
                   placeholder="License No (e.g., PMC-90421-P)"
                   value={docForm.license_no}
                   onChange={(e) => setDocForm({ ...docForm, license_no: e.target.value })}
-                  className="rounded-lg border border-[#cfe0d8] px-3 py-2"
+                  className="rounded-lg border border-[#c4dcef] px-3 py-2"
                 />
                 <input
                   placeholder="Qualification (e.g., MBBS, FCPS)"
                   value={docForm.qualification}
                   onChange={(e) => setDocForm({ ...docForm, qualification: e.target.value })}
-                  className="rounded-lg border border-[#cfe0d8] px-3 py-2"
+                  className="rounded-lg border border-[#c4dcef] px-3 py-2"
                 />
                 <input
                   type="number"
@@ -463,17 +463,17 @@ export default function AdminSuiteV2({
                   placeholder="Doctor Payout %"
                   value={docForm.payout_pct}
                   onChange={(e) => setDocForm({ ...docForm, payout_pct: e.target.value })}
-                  className="rounded-lg border border-[#cfe0d8] px-3 py-2"
+                  className="rounded-lg border border-[#c4dcef] px-3 py-2"
                 />
                 <input
                   placeholder="Short Bio (optional)"
                   value={docForm.bio}
                   onChange={(e) => setDocForm({ ...docForm, bio: e.target.value })}
-                  className="rounded-lg border border-[#cfe0d8] px-3 py-2"
+                  className="rounded-lg border border-[#c4dcef] px-3 py-2"
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#cfe0d8]/80 bg-[#f2f6f4]/60 p-3 text-xs">
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#c4dcef]/80 bg-[#eef9ff]/60 p-3 text-xs">
                 {DAY_LABELS.map((l, idx) => (
                   <button
                     key={l}
@@ -481,8 +481,8 @@ export default function AdminSuiteV2({
                     onClick={() => toggleDay(idx)}
                     className={`rounded-md border px-2.5 py-1 font-medium ${
                       docForm.days.includes(idx)
-                        ? "border-[#3d6b5e] bg-[#3d6b5e] text-white"
-                        : "border-[#cfe0d8] bg-white text-slate-600"
+                        ? "border-[#0e7490] bg-[#0e7490] text-white"
+                        : "border-[#c4dcef] bg-white text-slate-600"
                     }`}
                   >
                     {l}
@@ -492,19 +492,19 @@ export default function AdminSuiteV2({
                   type="time"
                   value={docForm.start_time}
                   onChange={(e) => setDocForm({ ...docForm, start_time: e.target.value })}
-                  className="rounded-md border border-[#cfe0d8] bg-white px-2 py-1"
+                  className="rounded-md border border-[#c4dcef] bg-white px-2 py-1"
                 />
                 <span>to</span>
                 <input
                   type="time"
                   value={docForm.end_time}
                   onChange={(e) => setDocForm({ ...docForm, end_time: e.target.value })}
-                  className="rounded-md border border-[#cfe0d8] bg-white px-2 py-1"
+                  className="rounded-md border border-[#c4dcef] bg-white px-2 py-1"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-xl bg-[#3d6b5e] px-4 py-2 text-xs font-bold text-white hover:bg-[#2f564b]"
+                className="rounded-xl bg-[#0e7490] px-4 py-2 text-xs font-bold text-white hover:bg-[#0369a1]"
               >
                 Save Doctor & Shifts
               </button>
@@ -512,7 +512,7 @@ export default function AdminSuiteV2({
 
             <form
               onSubmit={handleAddReceptionist}
-              className="space-y-3 rounded-2xl border border-[#cfe0d8]/80 bg-white p-5 shadow-sm"
+              className="space-y-3 rounded-2xl border border-[#c4dcef]/80 bg-white p-5 shadow-sm"
             >
               <div className="flex items-center gap-2">
                 <UserCog className="h-5 w-5 text-slate-800" />
@@ -523,7 +523,7 @@ export default function AdminSuiteV2({
                 placeholder="Full Name"
                 value={recForm.full_name}
                 onChange={(e) => setRecForm({ ...recForm, full_name: e.target.value })}
-                className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+                className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
               />
               <input
                 required
@@ -531,7 +531,7 @@ export default function AdminSuiteV2({
                 placeholder="Email Address"
                 value={recForm.email}
                 onChange={(e) => setRecForm({ ...recForm, email: e.target.value })}
-                className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+                className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
               />
               <input
                 required
@@ -540,26 +540,26 @@ export default function AdminSuiteV2({
                 placeholder="Password (min 8 chars)"
                 value={recForm.password}
                 onChange={(e) => setRecForm({ ...recForm, password: e.target.value })}
-                className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+                className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
               />
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#26453c] py-2 text-xs font-bold text-white hover:bg-[#1f352e]"
+                className="w-full rounded-xl bg-[#1e40af] py-2 text-xs font-bold text-white hover:bg-[#0f172a]"
               >
                 Save Receptionist
               </button>
             </form>
           </div>
 
-          <div className="rounded-2xl border border-[#cfe0d8]/80 bg-white shadow-sm">
-            <div className="border-b border-[#cfe0d8]/80 px-5 py-3.5">
+          <div className="rounded-2xl border border-[#c4dcef]/80 bg-white shadow-sm">
+            <div className="border-b border-[#c4dcef]/80 px-5 py-3.5">
               <h3 className="text-sm font-bold text-slate-900">
                 All Staff Accounts ({staffUsers.length})
               </h3>
             </div>
             <div className="max-h-96 overflow-auto">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 bg-[#f2f6f4]/60 uppercase text-slate-500">
+                <thead className="sticky top-0 bg-[#eef9ff]/60 uppercase text-slate-500">
                   <tr>
                     <th className="px-4 py-2.5">Name / Email</th>
                     <th className="px-4 py-2.5">Role</th>
@@ -567,9 +567,9 @@ export default function AdminSuiteV2({
                     <th className="px-4 py-2.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e4ede8]">
+                <tbody className="divide-y divide-[#dbeafe]">
                   {staffUsers.map((u) => (
-                    <tr key={u.user_id} className="hover:bg-[#f2f6f4]/60">
+                    <tr key={u.user_id} className="hover:bg-[#eef9ff]/60">
                       <td className="px-4 py-2.5">
                         <div className="font-semibold text-slate-900">{u.full_name}</div>
                         <div className="text-[11px] text-slate-500">{u.email}</div>
@@ -593,7 +593,7 @@ export default function AdminSuiteV2({
                               setResetTarget(u);
                               setNewPassword("");
                             }}
-                            className="inline-flex items-center gap-1 rounded border border-[#cfe0d8] px-2 py-1 text-slate-700 hover:bg-[#e4ede8]/70"
+                            className="inline-flex items-center gap-1 rounded border border-[#c4dcef] px-2 py-1 text-slate-700 hover:bg-[#dbeafe]/70"
                           >
                             <KeyRound className="h-3 w-3" /> Reset PW
                           </button>
@@ -623,7 +623,7 @@ export default function AdminSuiteV2({
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <form
             onSubmit={handleAddLeave}
-            className="space-y-3 rounded-2xl border border-[#cfe0d8]/80 bg-white p-5 shadow-sm lg:col-span-4"
+            className="space-y-3 rounded-2xl border border-[#c4dcef]/80 bg-white p-5 shadow-sm lg:col-span-4"
           >
             <h3 className="text-sm font-bold text-slate-900">Block Leave / Holiday Date</h3>
             {!isDoctor && (
@@ -631,7 +631,7 @@ export default function AdminSuiteV2({
                 required
                 value={leaveForm.doctor_id}
                 onChange={(e) => setLeaveForm({ ...leaveForm, doctor_id: e.target.value })}
-                className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+                className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
               >
                 {doctors.map((d) => (
                   <option key={d.doctor_id} value={d.doctor_id}>
@@ -645,32 +645,32 @@ export default function AdminSuiteV2({
               type="date"
               value={leaveForm.leave_date}
               onChange={(e) => setLeaveForm({ ...leaveForm, leave_date: e.target.value })}
-              className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
             />
             <input
               placeholder="Reason (e.g., Conference, Eid Holiday)"
               value={leaveForm.reason}
               onChange={(e) => setLeaveForm({ ...leaveForm, reason: e.target.value })}
-              className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
             />
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#3d6b5e] py-2 text-xs font-bold text-white hover:bg-[#2f564b]"
+              className="w-full rounded-xl bg-[#0e7490] py-2 text-xs font-bold text-white hover:bg-[#0369a1]"
             >
               Block Date
             </button>
           </form>
 
-          <div className="rounded-2xl border border-[#cfe0d8]/80 bg-white shadow-sm lg:col-span-8">
-            <div className="border-b border-[#cfe0d8]/80 px-5 py-3.5">
+          <div className="rounded-2xl border border-[#c4dcef]/80 bg-white shadow-sm lg:col-span-8">
+            <div className="border-b border-[#c4dcef]/80 px-5 py-3.5">
               <h3 className="text-sm font-bold text-slate-900">Scheduled Leaves ({leaves.length})</h3>
             </div>
-            <div className="divide-y divide-[#e4ede8] text-xs">
+            <div className="divide-y divide-[#dbeafe] text-xs">
               {leaves.map((l) => (
                 <div key={l.leave_id} className="flex items-center justify-between px-5 py-3">
                   <div>
                     <div className="font-semibold text-slate-900">
-                      {l.doctor_name} — <span className="font-mono text-[#2f564b]">{l.leave_date}</span>
+                      {l.doctor_name} — <span className="font-mono text-[#0369a1]">{l.leave_date}</span>
                     </div>
                     <div className="text-[11px] text-slate-500">{l.reason || "Unavailable"}</div>
                   </div>
@@ -695,7 +695,7 @@ export default function AdminSuiteV2({
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <form
             onSubmit={handleAddMedicine}
-            className="space-y-3 rounded-2xl border border-[#cfe0d8]/80 bg-white p-5 shadow-sm lg:col-span-4"
+            className="space-y-3 rounded-2xl border border-[#c4dcef]/80 bg-white p-5 shadow-sm lg:col-span-4"
           >
             <h3 className="text-sm font-bold text-slate-900">Add Medicine to Catalog</h3>
             <input
@@ -703,18 +703,18 @@ export default function AdminSuiteV2({
               placeholder="Brand Name (e.g., Augmentin 625mg)"
               value={medForm.brand_name}
               onChange={(e) => setMedForm({ ...medForm, brand_name: e.target.value })}
-              className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
             />
             <input
               placeholder="Generic Name (optional)"
               value={medForm.generic_name}
               onChange={(e) => setMedForm({ ...medForm, generic_name: e.target.value })}
-              className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
             />
             <select
               value={medForm.form}
               onChange={(e) => setMedForm({ ...medForm, form: e.target.value })}
-              className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
             >
               {["Tablet", "Capsule", "Syrup", "Injection", "Inhaler", "Drops", "Cream", "Sachet", "Softgel"].map((f) => (
                 <option key={f} value={f}>{f}</option>
@@ -725,7 +725,7 @@ export default function AdminSuiteV2({
               placeholder="Default Dosage (e.g., 1-0-1 after meal)"
               value={medForm.default_dosage}
               onChange={(e) => setMedForm({ ...medForm, default_dosage: e.target.value })}
-              className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
             />
             <input
               required
@@ -735,18 +735,18 @@ export default function AdminSuiteV2({
               placeholder="Default Days"
               value={medForm.default_days}
               onChange={(e) => setMedForm({ ...medForm, default_days: e.target.value })}
-              className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
             />
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-1 rounded-xl bg-[#3d6b5e] py-2 text-xs font-bold text-white hover:bg-[#2f564b]"
+              className="inline-flex w-full items-center justify-center gap-1 rounded-xl bg-[#0e7490] py-2 text-xs font-bold text-white hover:bg-[#0369a1]"
             >
               <Plus className="h-3.5 w-3.5" /> Add Medicine
             </button>
           </form>
 
-          <div className="rounded-2xl border border-[#cfe0d8]/80 bg-white shadow-sm lg:col-span-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#cfe0d8]/80 px-5 py-3">
+          <div className="rounded-2xl border border-[#c4dcef]/80 bg-white shadow-sm lg:col-span-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#c4dcef]/80 px-5 py-3">
               <h3 className="text-sm font-bold text-slate-900">
                 Medicine Master ({medicines.length})
               </h3>
@@ -762,13 +762,13 @@ export default function AdminSuiteV2({
                   placeholder="Search brand or generic..."
                   value={medSearch}
                   onChange={(e) => setMedSearch(e.target.value)}
-                  className="rounded-lg border border-[#cfe0d8] py-1.5 pl-8 pr-3 text-xs"
+                  className="rounded-lg border border-[#c4dcef] py-1.5 pl-8 pr-3 text-xs"
                 />
               </form>
             </div>
             <div className="max-h-96 overflow-auto">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 bg-[#f2f6f4]/60 uppercase text-slate-500">
+                <thead className="sticky top-0 bg-[#eef9ff]/60 uppercase text-slate-500">
                   <tr>
                     <th className="px-4 py-2.5">Brand</th>
                     <th className="px-4 py-2.5">Generic</th>
@@ -776,9 +776,9 @@ export default function AdminSuiteV2({
                     <th className="px-4 py-2.5">Default Rx</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e4ede8]">
+                <tbody className="divide-y divide-[#dbeafe]">
                   {medicines.map((m) => (
-                    <tr key={m.medicine_id} className="hover:bg-[#f2f6f4]/60">
+                    <tr key={m.medicine_id} className="hover:bg-[#eef9ff]/60">
                       <td className="px-4 py-2 font-semibold text-slate-900">{m.brand_name}</td>
                       <td className="px-4 py-2 text-slate-600">{m.generic_name || "—"}</td>
                       <td className="px-4 py-2 text-slate-600">{m.form}</td>
@@ -798,7 +798,7 @@ export default function AdminSuiteV2({
       {tab === "settings" && isAdmin && settings && (
         <form
           onSubmit={handleSaveSettings}
-          className="grid grid-cols-1 gap-4 rounded-2xl border border-[#cfe0d8]/80 bg-white p-6 shadow-sm sm:grid-cols-2"
+          className="grid grid-cols-1 gap-4 rounded-2xl border border-[#c4dcef]/80 bg-white p-6 shadow-sm sm:grid-cols-2"
         >
           <div className="sm:col-span-2">
             <h3 className="text-base font-bold text-slate-900">
@@ -827,7 +827,7 @@ export default function AdminSuiteV2({
                 type={f.type || "text"}
                 value={settings[f.k] ?? ""}
                 onChange={(e) => setSettings({ ...settings, [f.k]: e.target.value })}
-                className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+                className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
               />
             </div>
           ))}
@@ -837,13 +837,13 @@ export default function AdminSuiteV2({
               rows={2}
               value={settings.receipt_footer ?? ""}
               onChange={(e) => setSettings({ ...settings, receipt_footer: e.target.value })}
-              className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
             />
           </div>
           <div className="sm:col-span-2">
             <button
               type="submit"
-              className="rounded-xl bg-[#3d6b5e] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#2f564b]"
+              className="rounded-xl bg-[#0e7490] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#0369a1]"
             >
               Save Clinic Settings
             </button>
@@ -853,14 +853,14 @@ export default function AdminSuiteV2({
 
       {/* AUDIT LOGS TAB */}
       {tab === "audit" && isAdmin && (
-        <div className="rounded-2xl border border-[#cfe0d8]/80 bg-white shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#cfe0d8]/80 px-5 py-3.5">
+        <div className="rounded-2xl border border-[#c4dcef]/80 bg-white shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#c4dcef]/80 px-5 py-3.5">
             <h3 className="text-sm font-bold text-slate-900">Immutable Audit Trail ({logs.length})</h3>
             <div className="flex items-center gap-2">
               <select
                 value={entityFilter}
                 onChange={(e) => setEntityFilter(e.target.value)}
-                className="rounded-lg border border-[#cfe0d8] px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-[#c4dcef] px-2.5 py-1.5 text-xs"
               >
                 <option value="">All Entities</option>
                 {["appointment", "invoice", "invoice_item", "payment", "refund", "medical_record", "user", "doctor", "patient", "clinic_settings", "z_report"].map((e) => (
@@ -869,7 +869,7 @@ export default function AdminSuiteV2({
               </select>
               <button
                 onClick={() => loadAuditLogs(entityFilter)}
-                className="rounded-lg border border-[#cfe0d8] p-1.5 text-slate-700 hover:bg-[#f2f6f4]/60"
+                className="rounded-lg border border-[#c4dcef] p-1.5 text-slate-700 hover:bg-[#eef9ff]/60"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
               </button>
@@ -877,7 +877,7 @@ export default function AdminSuiteV2({
           </div>
           <div className="max-h-[560px] overflow-auto">
             <table className="w-full text-left text-xs">
-              <thead className="sticky top-0 bg-[#f2f6f4]/60 uppercase text-slate-500">
+              <thead className="sticky top-0 bg-[#eef9ff]/60 uppercase text-slate-500">
                 <tr>
                   <th className="px-4 py-2.5">Timestamp</th>
                   <th className="px-4 py-2.5">Actor</th>
@@ -886,9 +886,9 @@ export default function AdminSuiteV2({
                   <th className="px-4 py-2.5">Payload</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e4ede8]">
+              <tbody className="divide-y divide-[#dbeafe]">
                 {logs.map((l) => (
-                  <tr key={l.log_id} className="hover:bg-[#f2f6f4]/60">
+                  <tr key={l.log_id} className="hover:bg-[#eef9ff]/60">
                     <td className="px-4 py-2 whitespace-nowrap tabular-nums text-slate-500">
                       {formatDateTimePKT(l.created_at)}
                     </td>
@@ -905,7 +905,7 @@ export default function AdminSuiteV2({
                       {l.entity_type} #{l.entity_id || "—"}
                     </td>
                     <td className="px-4 py-2">
-                      <span className="rounded bg-[#e4ede8]/70 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-800">
+                      <span className="rounded bg-[#dbeafe]/70 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-800">
                         {l.action}
                       </span>
                     </td>
@@ -922,7 +922,7 @@ export default function AdminSuiteV2({
 
       {/* Admin Reset Password Modal */}
       {resetTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#cfe0d8]/60 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#c4dcef]/60 backdrop-blur-sm p-4">
           <form
             onSubmit={handleResetPassword}
             className="w-full max-w-sm space-y-3 rounded-2xl bg-white p-6 shadow-2xl"
@@ -941,11 +941,11 @@ export default function AdminSuiteV2({
               placeholder="New Password (min 8 chars)"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full rounded-lg border border-[#cfe0d8] px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-[#c4dcef] px-3 py-2 text-xs"
             />
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#26453c] py-2 text-xs font-bold text-white hover:bg-[#1f352e]"
+              className="w-full rounded-xl bg-[#1e40af] py-2 text-xs font-bold text-white hover:bg-[#0f172a]"
             >
               Update Argon2id Password
             </button>

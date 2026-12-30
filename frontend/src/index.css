@@ -3,45 +3,94 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
   body {
-    @apply bg-[#f2f6f4] text-slate-900 antialiased;
+    @apply text-slate-900 antialiased;
+    background:
+      radial-gradient(circle at 8% 0%, rgba(14, 165, 233, 0.10), transparent 36%),
+      radial-gradient(circle at 96% 8%, rgba(139, 92, 246, 0.09), transparent 34%),
+      radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.07), transparent 40%),
+      #f4f8fc;
+    min-height: 100vh;
   }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
+.tabular-nums { font-variant-numeric: tabular-nums; }
+::selection { background-color: #bae6fd; color: #0f172a; }
 
-::selection {
-  background-color: #cfe0d8;
-  color: #1f352e;
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(14, 116, 144, 0.25); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(14, 116, 144, 0.45); }
 
 .clinic-bg-hero {
   background:
-    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.96), transparent 45%),
-    radial-gradient(circle at 90% 18%, rgba(207, 224, 216, 0.55), transparent 48%),
-    linear-gradient(180deg, #fafbf9 0%, #f2f6f4 52%, #e4ede8 100%);
+    radial-gradient(circle at 12% 12%, rgba(56, 189, 248, 0.22), transparent 40%),
+    radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.18), transparent 42%),
+    radial-gradient(circle at 52% 92%, rgba(20, 184, 166, 0.18), transparent 45%),
+    linear-gradient(135deg, #f8fcff 0%, #eef7ff 48%, #f3f0ff 100%);
 }
 
 .clinic-bg-sidebar {
-  background: linear-gradient(180deg, #eef3f0 0%, #e1ebe5 55%, #d2e1d9 100%);
+  background: linear-gradient(180deg, #0f172a 0%, #0d4f5c 52%, #1e3a5f 100%);
 }
+.clinic-bg-sidebar ::-webkit-scrollbar-thumb { background: rgba(186, 230, 253, 0.25); }
+.clinic-bg-sidebar ::-webkit-scrollbar-thumb:hover { background: rgba(186, 230, 253, 0.45); }
 
 .clinic-bg-tv {
-  background-color: #f2f6f4;
+  background-color: #f0f9ff;
   background-image:
-    linear-gradient(160deg, rgba(247, 250, 248, 0.88) 0%, rgba(242, 246, 244, 0.82) 55%, rgba(228, 237, 232, 0.76) 100%),
+    linear-gradient(135deg, rgba(240, 249, 255, 0.90) 0%, rgba(236, 254, 255, 0.84) 48%, rgba(237, 233, 254, 0.82) 100%),
     url("/clinic-hero.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
+.dg-btn-primary {
+  background-image: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px rgba(2, 132, 199, 0.45);
+}
+.dg-btn-primary:hover {
+  background-image: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+  box-shadow: 0 10px 22px -6px rgba(3, 105, 161, 0.50);
+}
+
+.dg-card-hover {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.dg-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.16);
+}
+
+@keyframes dgFadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+main > * { animation: dgFadeSlide 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+
+button, a, input, select, textarea {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:not(:disabled):active { transform: scale(0.985); }
+
 input:focus, select:focus, textarea:focus {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(61, 107, 94, 0.20);
-  border-color: #3d6b5e !important;
+  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.22);
+  border-color: #0891b2 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  main > * { animation: none; }
+  button, a, input, select, textarea, .dg-card-hover { transition: none; }
 }
 
 @media print {
