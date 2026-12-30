@@ -368,6 +368,11 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                               {appt.consultation_started_at ? "In Room" : "Checked In"}
                             </span>
                           )}
+                          {appt.invoice_status && (
+                            <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${appt.invoice_status === "paid" ? (Number(appt.invoice_amount ?? 0) === 0 ? "bg-[#e4ede8] text-[#26453c]" : "bg-emerald-50 text-emerald-700") : appt.invoice_status === "void" ? "bg-slate-100 text-slate-500" : "bg-amber-50 text-amber-700"}`}>
+                              {appt.invoice_status === "paid" && Number(appt.invoice_amount ?? 0) === 0 ? "Waived" : appt.invoice_status === "unpaid" ? "Due" : appt.invoice_status}
+                            </span>
+                          )}
                         </div>
                         <div className="mt-1 text-sm font-semibold text-slate-900">
                           {appt.patient_name}

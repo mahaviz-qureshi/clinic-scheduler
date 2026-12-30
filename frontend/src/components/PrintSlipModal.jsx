@@ -323,19 +323,21 @@ export default function PrintSlipModal({
                     <span className="text-right">{formatDateTimePKT(currentSlip.start_time)}</span>
                   </div>
                   <div className="flex justify-between gap-2 border-t border-dashed border-slate-300 pt-1">
-                    <span className="text-slate-500">Fee:</span>
-                    <span className="font-bold">
-                      {formatPKR(currentSlip.invoice_amount || currentSlip.consultation_fee, currency)}
-                    </span>
+                    <span className="text-slate-500">Fee{currentSlip.invoice_id ? ` (Inv #${currentSlip.invoice_id})` : ""}:</span>
+                    <span className="font-bold">{formatPKR(currentSlip.invoice_amount ?? currentSlip.consultation_fee, currency)}</span>
                   </div>
+                  {currentSlip.payments?.length > 0 && (
+                    <div className="flex justify-between gap-2">
+                      <span className="text-slate-500">Method:</span>
+                      <span className="text-right capitalize">{[...new Set(currentSlip.payments.map((x) => String(x.method || "").replace("_", " ")))].filter(Boolean).join(", ")}</span>
+                    </div>
+                  )}
                   {currentSlip.invoice_status && (
                     <div className="flex justify-between gap-2">
                       <span className="text-slate-500">Status:</span>
                       <span className="font-bold uppercase">
-                        {currentSlip.invoice_status}
-                        {Number(currentSlip.balance_due || 0) > 0
-                          ? ` (Due ${formatPKR(currentSlip.balance_due, currency)})`
-                          : ""}
+                        {currentSlip.invoice_status === "paid" && Number(currentSlip.invoice_amount ?? 0) === 0 ? "FREE / WAIVED" : currentSlip.invoice_status}
+                        {Number(currentSlip.balance_due || 0) > 0 ? ` (Due ${formatPKR(currentSlip.balance_due, currency)})` : ""}
                       </span>
                     </div>
                   )}
@@ -560,7 +562,7 @@ export default function PrintSlipModal({
                   )}
                   <div className="flex flex-wrap justify-between gap-2 font-semibold">
                     <span>
-                      Total: {formatPKR(currentSlip.invoice_amount || currentSlip.consultation_fee, currency)}
+                      Total: {formatPKR(currentSlip.invoice_amount ?? currentSlip.consultation_fee, currency)}
                     </span>
                     <span className="text-emerald-700">
                       Paid: {formatPKR(currentSlip.paid_total || 0, currency)}
