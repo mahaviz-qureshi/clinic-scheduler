@@ -731,3 +731,38 @@ def rbac_demo(role: str = Query(default="clinic_receptionist")):
                     "pgcode": code,
                     "message": str(exc).split("\n")[0],
                 }
+
+# ---------------------------------------------------------------------------
+# Security Lockdown: Remove legacy unauthenticated v1 /api/* routes
+# Keeps /api/health (status badge) and all JWT/RBAC-guarded /api/v2/* routes.
+# Legacy v1 demo code remains archived under Git tag 'v1-proposal-base'.
+# ---------------------------------------------------------------------------
+_ALLOWED_NON_V2_PATHS = {
+    p
+    for p in (
+        "/",
+        "/api/health",
+        app.openapi_url,
+        app.docs_url,
+        app.redoc_url,
+        getattr(app, "swagger_ui_oauth2_redirect_url", None),
+    )
+    if p
+}
+
+
+def _is_allowed_route(path: str) -> bool:
+    if path in _ALLOWED_NON_V2_PATHS:
+        return True
+    if path == "/api/v2" or path.startswith("/api/v2/"):
+        return True
+    if path.startswith("/api/"):
+        return False
+    return True
+
+
+app.router.routes[:] = [
+    r for r in app.router.routes
+    if _is_allowed_route(getattr(r, "path", ""))
+]
+app.openapi_schema = None
