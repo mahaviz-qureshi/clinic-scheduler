@@ -25,7 +25,7 @@ const HERO_IMAGE_SRC = "/clinic-hero.jpg";
 export default function LoginV2({ onAuthSuccess, onOpenTV }) {
   const emailInputRef = useRef(null);
   const [branding, setBranding] = useState({
-    clinic_name: "Noor Health",
+    clinic_name: "DigiHealth",
     tagline: "Modern care, gently delivered",
     address: "",
     phone: "",
@@ -290,7 +290,7 @@ export default function LoginV2({ onAuthSuccess, onOpenTV }) {
                     required
                     type="email"
                     autoComplete="email"
-                    placeholder="hello@noorhealth.pk"
+                    placeholder="hello@digihealth.pk"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full rounded-xl border border-[#cfe0d8] bg-[#f2f6f4]/30 px-4 py-2.5 text-sm text-slate-900 transition focus:bg-white"
