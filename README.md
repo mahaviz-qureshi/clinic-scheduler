@@ -3,7 +3,7 @@
 Full-stack, database-first clinic scheduling and billing platform built for **PAF-IAST Database Systems**. Core business invariants—overlap prevention, slot generation, automated invoicing, analytics, and role-based access control—live directly inside **Neon PostgreSQL 18.7** rather than application memory.
 
 - **Repository:** https://github.com/mahaviz-qureshi/clinic-scheduler
-- **Live Demo:** Hosted on Vercel Services (add production `.vercel.app` URL from the Vercel Deployments tab)
+- **Live Demo:** [https://digihealthsystemi.vercel.app](https://digihealthsystemi.vercel.app) (Vercel Services - FastAPI + Vite)
 
 ## Tech Stack
 - **Database:** Neon PostgreSQL **18.7** (`btree_gist` exclusion constraint, PL/pgSQL procedures & triggers, views, window functions, RBAC) — *Note: Neon provisioned 18.7, backward-compatible with the PostgreSQL 16 scripts proposed earlier.*
