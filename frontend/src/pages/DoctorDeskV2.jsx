@@ -271,7 +271,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
   return (
     <div className="space-y-5">
       {/* Header Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-pink-200/80 bg-white px-5 py-3.5 shadow-sm">
         <div>
           <h2 className="text-base font-bold text-slate-900">
             {isDoctor ? `Doctor Consultation Desk — ${currentUser.full_name}` : "Doctor Desk (Admin Preview)"}
@@ -285,7 +285,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
             <select
               value={selectedDoctorId}
               onChange={(e) => setSelectedDoctorId(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs"
+              className="rounded-lg border border-pink-200 px-3 py-1.5 text-xs"
             >
               {doctors.map((d) => (
                 <option key={d.doctor_id} value={d.doctor_id}>
@@ -296,7 +296,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
           )}
           <button
             onClick={() => loadQueue()}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1 rounded-lg border border-pink-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-pink-50/60"
           >
             <RefreshCw className="h-3.5 w-3.5" /> Refresh
           </button>
@@ -318,9 +318,9 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Queue Column */}
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-4">
-          <div className="border-b border-slate-200 px-4 py-3">
-            <div className="inline-flex w-full rounded-lg bg-slate-100 p-0.5 text-xs">
+        <div className="rounded-2xl border border-pink-200/80 bg-white shadow-sm lg:col-span-4">
+          <div className="border-b border-pink-200/80 px-4 py-3">
+            <div className="inline-flex w-full rounded-lg bg-pink-100/70 p-0.5 text-xs">
               <button
                 onClick={() => setViewMode("waiting")}
                 className={`flex-1 rounded-md py-1.5 font-semibold ${
@@ -340,7 +340,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
             </div>
           </div>
 
-          <div className="max-h-[680px] divide-y divide-slate-100 overflow-y-auto">
+          <div className="max-h-[680px] divide-y divide-pink-100 overflow-y-auto">
             {loading ? (
               <p className="p-4 text-xs text-slate-500">Loading queue…</p>
             ) : rowsToShow.length === 0 ? (
@@ -352,7 +352,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                 return (
                   <div
                     key={appt.appointment_id}
-                    className={`p-3.5 transition ${isActive ? "bg-teal-50/80" : "hover:bg-slate-50"}`}
+                    className={`p-3.5 transition ${isActive ? "bg-pink-50/90" : "hover:bg-pink-50/60"}`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
@@ -378,14 +378,14 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                           {appt.patient_blood_group ? ` • ${appt.patient_blood_group}` : ""}
                         </div>
                         {appt.bp_systolic && (
-                          <div className="mt-0.5 text-[10px] font-medium text-sky-700">
+                          <div className="mt-0.5 text-[10px] font-medium text-pink-700">
                             BP {appt.bp_systolic}/{appt.bp_diastolic}
                             {appt.temperature_f ? ` • ${appt.temperature_f}°F` : ""}
                             {appt.pulse_bpm ? ` • ${appt.pulse_bpm} bpm` : ""}
                           </div>
                         )}
                         {appt.patient_allergies && (
-                          <div className="mt-0.5 text-[10px] font-semibold text-rose-700">
+                          <div className="mt-0.5 text-[10px] font-semibold text-red-700">
                             Allergy: {appt.patient_allergies}
                           </div>
                         )}
@@ -397,14 +397,14 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                         appt.consultation_started_at ? (
                           <button
                             onClick={() => openEditor(appt)}
-                            className="rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-700"
+                            className="rounded-lg bg-pink-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-pink-700"
                           >
                             Continue Consultation
                           </button>
                         ) : (
                           <button
                             onClick={() => setConfirmTarget(appt)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700"
+                            className="inline-flex items-center gap-1 rounded-lg bg-pink-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-pink-900"
                           >
                             <UserCheck className="h-3.5 w-3.5" /> Confirm & Start
                           </button>
@@ -412,7 +412,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                       ) : (
                         <button
                           onClick={() => openCompletedSlip(appt.appointment_id)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                          className="inline-flex items-center gap-1 rounded-lg border border-pink-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-pink-100/70"
                         >
                           <Printer className="h-3.5 w-3.5" /> View Rx Slip
                         </button>
@@ -426,7 +426,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
         </div>
 
         {/* Consultation Editor + History */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-8">
+        <div className="rounded-2xl border border-pink-200/80 bg-white p-5 shadow-sm lg:col-span-8">
           {!activeAppt ? (
             <div className="flex min-h-[380px] flex-col items-center justify-center text-center text-slate-400">
               <ShieldCheck className="mb-2 h-10 w-10 text-slate-300" />
@@ -439,11 +439,11 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
           ) : (
             <div className="space-y-4">
               {/* Patient Header + Alerts */}
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <div className="rounded-xl border border-pink-200/80 bg-pink-50/60 p-3.5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-slate-900 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                      <span className="rounded bg-pink-800 px-2 py-0.5 font-mono text-xs font-bold text-white">
                         {activeAppt.token_display}
                       </span>
                       <h3 className="text-base font-bold text-slate-900">{activeAppt.patient_name}</h3>
@@ -459,7 +459,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                   <button
                     type="button"
                     onClick={() => setShowHistory((v) => !v)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    className="inline-flex items-center gap-1 rounded-lg border border-pink-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-pink-100/70"
                   >
                     <History className="h-3.5 w-3.5" /> {showHistory ? "Hide History" : "Show History"}
                   </button>
@@ -471,18 +471,18 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                     placeholder="Allergies (e.g., Penicillin)"
                     value={allergiesEdit}
                     onChange={(e) => setAllergiesEdit(e.target.value)}
-                    className="rounded-lg border border-rose-200 bg-white px-2.5 py-1.5 text-xs sm:col-span-5"
+                    className="rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs sm:col-span-5"
                   />
                   <input
                     placeholder="Chronic conditions (e.g., HTN, DM)"
                     value={chronicEdit}
                     onChange={(e) => setChronicEdit(e.target.value)}
-                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:col-span-5"
+                    className="rounded-lg border border-pink-200 bg-white px-2.5 py-1.5 text-xs sm:col-span-5"
                   />
                   <button
                     type="button"
                     onClick={savePatientAlerts}
-                    className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 sm:col-span-2"
+                    className="rounded-lg border border-pink-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-pink-100/70 sm:col-span-2"
                   >
                     Update Alerts
                   </button>
@@ -491,7 +491,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
 
               {/* History Panel */}
               {showHistory && history?.visits?.length > 0 && (
-                <div className="max-h-40 space-y-2 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50/50 p-3">
+                <div className="max-h-40 space-y-2 overflow-y-auto rounded-xl border border-pink-200/80 bg-pink-50/50 p-3">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     Previous Visits ({history.visits.length})
                   </div>
@@ -499,7 +499,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                     .filter((v) => v.appointment_id !== activeAppt.appointment_id && v.diagnosis)
                     .slice(0, 5)
                     .map((v) => (
-                      <div key={v.appointment_id} className="rounded-lg border border-slate-200 bg-white p-2 text-[11px]">
+                      <div key={v.appointment_id} className="rounded-lg border border-pink-200/80 bg-white p-2 text-[11px]">
                         <div className="flex justify-between font-semibold text-slate-800">
                           <span>{v.diagnosis}</span>
                           <span className="text-slate-400">{formatDateTimePKT(v.start_time)}</span>
@@ -525,7 +525,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                       placeholder="e.g., Fever & cough for 3 days"
                       value={chiefComplaint}
                       onChange={(e) => setChiefComplaint(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                      className="w-full rounded-lg border border-pink-200 px-3 py-2 text-xs"
                     />
                   </div>
                   <div>
@@ -537,7 +537,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                       placeholder="e.g., Acute Viral URTI"
                       value={diagnosis}
                       onChange={(e) => setDiagnosis(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                      className="w-full rounded-lg border border-pink-200 px-3 py-2 text-xs"
                     />
                   </div>
                 </div>
@@ -556,7 +556,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                           { medicine_name: "", dosage: "", duration_days: 5 },
                         ])
                       }
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-pink-700 hover:underline"
                     >
                       <Plus className="h-3.5 w-3.5" /> Add Row
                     </button>
@@ -597,16 +597,16 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                                 updateRx(idx, "medicine_name", e.target.value);
                                 setActiveMedRow(idx);
                               }}
-                              className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
+                              className="w-full rounded-lg border border-pink-200 px-2.5 py-2 text-xs"
                             />
                             {matches.length > 0 && (
-                              <div className="absolute left-0 right-0 top-9 z-20 max-h-48 overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-lg">
+                              <div className="absolute left-0 right-0 top-9 z-20 max-h-48 overflow-y-auto rounded-lg border border-pink-200/80 bg-white shadow-lg">
                                 {matches.map((m) => (
                                   <button
                                     key={m.medicine_id}
                                     type="button"
                                     onMouseDown={() => pickMedicine(idx, m)}
-                                    className="block w-full px-3 py-1.5 text-left text-xs hover:bg-teal-50"
+                                    className="block w-full px-3 py-1.5 text-left text-xs hover:bg-pink-50"
                                   >
                                     <div className="font-semibold text-slate-900">
                                       {m.brand_name} <span className="font-normal text-slate-400">({m.form})</span>
@@ -624,7 +624,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                             placeholder="Dosage / instructions"
                             value={rx.dosage}
                             onChange={(e) => updateRx(idx, "dosage", e.target.value)}
-                            className="col-span-4 rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
+                            className="col-span-4 rounded-lg border border-pink-200 px-2.5 py-2 text-xs"
                           />
                           <input
                             type="number"
@@ -632,13 +632,13 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                             max={365}
                             value={rx.duration_days}
                             onChange={(e) => updateRx(idx, "duration_days", e.target.value)}
-                            className="col-span-2 rounded-lg border border-slate-300 px-2 py-2 text-xs"
+                            className="col-span-2 rounded-lg border border-pink-200 px-2 py-2 text-xs"
                             title="Days"
                           />
                           <button
                             type="button"
                             onClick={() => setPrescriptions((rows) => rows.filter((_, i) => i !== idx))}
-                            className="col-span-1 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                            className="col-span-1 flex items-center justify-center rounded-lg border border-pink-200/80 text-slate-400 hover:bg-red-50 hover:text-red-600"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -651,7 +651,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                 {/* Lab Tests */}
                 <div>
                   <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                    <FlaskConical className="h-3.5 w-3.5 text-teal-600" /> Advised Lab / Diagnostic Tests
+                    <FlaskConical className="h-3.5 w-3.5 text-pink-600" /> Advised Lab / Diagnostic Tests
                   </label>
                   <div className="mb-2 flex flex-wrap gap-1.5">
                     {COMMON_TESTS.map((t) => (
@@ -659,7 +659,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                         key={t}
                         type="button"
                         onClick={() => addTestChip(t)}
-                        className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] text-slate-700 hover:border-teal-400 hover:bg-teal-50"
+                        className="rounded-full border border-pink-200/80 bg-pink-50/60 px-2.5 py-0.5 text-[11px] text-slate-700 hover:border-pink-400 hover:bg-pink-50"
                       >
                         + {t}
                       </button>
@@ -670,14 +670,14 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                     placeholder="CBC, HbA1c, Chest X-Ray..."
                     value={labTests}
                     onChange={(e) => setLabTests(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="w-full rounded-lg border border-pink-200 px-3 py-2 text-xs"
                   />
                 </div>
 
                 {/* Revisit */}
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <div className="rounded-xl border border-pink-200/80 bg-pink-50/60 p-3">
                   <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                    <CalendarClock className="h-3.5 w-3.5 text-teal-600" /> Revisit / Follow-Up in Days
+                    <CalendarClock className="h-3.5 w-3.5 text-pink-600" /> Revisit / Follow-Up in Days
                   </label>
                   <div className="flex flex-wrap items-center gap-2">
                     <input
@@ -687,7 +687,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                       placeholder="Days"
                       value={revisitDays}
                       onChange={(e) => setRevisitDays(e.target.value)}
-                      className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                      className="w-24 rounded-lg border border-pink-200 bg-white px-2.5 py-1.5 text-xs"
                     />
                     {[3, 5, 7, 14, 30].map((d) => (
                       <button
@@ -696,8 +696,8 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                         onClick={() => setRevisitDays(String(d))}
                         className={`rounded-md border px-2.5 py-1 text-xs font-medium ${
                           String(revisitDays) === String(d)
-                            ? "border-teal-600 bg-teal-600 text-white"
-                            : "border-slate-300 bg-white text-slate-600 hover:bg-slate-100"
+                            ? "border-pink-600 bg-pink-600 text-white"
+                            : "border-pink-200 bg-white text-slate-600 hover:bg-pink-100/70"
                         }`}
                       >
                         {d}d
@@ -714,7 +714,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                     )}
                   </div>
                   {previewRevisit(revisitDays) && (
-                    <p className="mt-1.5 text-xs text-teal-800">
+                    <p className="mt-1.5 text-xs text-pink-800">
                       Next visit around: <strong>{previewRevisit(revisitDays)}</strong>
                     </p>
                   )}
@@ -730,14 +730,14 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                     placeholder="Internal clinical notes, differential diagnosis..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                    className="w-full rounded-lg border border-pink-200 px-3 py-2 text-xs"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full rounded-xl bg-teal-600 py-2.5 text-sm font-bold text-white hover:bg-teal-700 disabled:opacity-60"
+                  className="w-full rounded-xl bg-pink-600 py-2.5 text-sm font-bold text-white hover:bg-pink-700 disabled:opacity-60"
                 >
                   {busy ? "Completing Visit…" : "Complete Consultation & Send Rx to Reception"}
                 </button>
@@ -749,10 +749,10 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
 
       {/* Patient Identity Confirmation Modal */}
       {confirmTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b071c]/65 p-4">
           <div className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between">
-              <div className="flex items-center gap-2 text-teal-700">
+              <div className="flex items-center gap-2 text-pink-700">
                 <ShieldCheck className="h-5 w-5" />
                 <h3 className="text-base font-bold text-slate-900">Confirm Patient Identity</h3>
               </div>
@@ -760,7 +760,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs">
+            <div className="space-y-2 rounded-xl border border-pink-200/80 bg-pink-50/60 p-4 text-xs">
               <div className="flex justify-between">
                 <span className="text-slate-500">Token</span>
                 <span className="font-mono text-base font-black text-slate-900">
@@ -785,12 +785,12 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                 </span>
               </div>
               {confirmTarget.patient_allergies && (
-                <div className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1.5 font-semibold text-rose-800">
+                <div className="rounded-lg border border-red-300 bg-red-50 px-2.5 py-1.5 font-semibold text-red-800">
                   Allergy Alert: {confirmTarget.patient_allergies}
                 </div>
               )}
               {confirmTarget.bp_systolic && (
-                <div className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1.5 font-medium text-sky-900">
+                <div className="rounded-lg border border-pink-200 bg-pink-50 px-2.5 py-1.5 font-medium text-pink-900">
                   Vitals: BP {confirmTarget.bp_systolic}/{confirmTarget.bp_diastolic} mmHg
                   {confirmTarget.temperature_f ? ` • Temp ${confirmTarget.temperature_f}°F` : ""}
                   {confirmTarget.spo2_pct ? ` • SpO₂ ${confirmTarget.spo2_pct}%` : ""}
@@ -801,7 +801,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
               <button
                 type="button"
                 onClick={() => setConfirmTarget(null)}
-                className="flex-1 rounded-xl border border-slate-300 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="flex-1 rounded-xl border border-pink-200 py-2 text-xs font-semibold text-slate-700 hover:bg-pink-50/60"
               >
                 Cancel
               </button>
@@ -809,7 +809,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
                 type="button"
                 disabled={busy}
                 onClick={handleConfirmAndStart}
-                className="flex-1 rounded-xl bg-teal-600 py-2 text-xs font-bold text-white hover:bg-teal-700 disabled:opacity-60"
+                className="flex-1 rounded-xl bg-pink-600 py-2 text-xs font-bold text-white hover:bg-pink-700 disabled:opacity-60"
               >
                 {busy ? "Starting…" : "Verified — Start Consultation"}
               </button>

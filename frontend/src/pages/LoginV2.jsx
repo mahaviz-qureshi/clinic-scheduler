@@ -52,19 +52,19 @@ export default function LoginV2({ onAuthSuccess, onOpenTV }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="clinic-bg-hero min-h-screen text-white">
       <div className="mx-auto grid min-h-screen max-w-6xl grid-cols-1 items-center gap-8 px-4 py-10 lg:grid-cols-12">
         {/* Left brand showcase */}
         <div className="space-y-6 lg:col-span-6">
-          <div className="inline-flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/90 px-4 py-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500 text-slate-950 shadow">
+          <div className="inline-flex items-center gap-3 rounded-2xl border border-pink-300/25 bg-white/10 backdrop-blur-sm px-4 py-2.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 text-white shadow-lg shadow-pink-500/30">
               <Activity className="h-5 w-5" />
             </div>
             <div>
               <div className="text-base font-bold tracking-tight text-white">
                 {branding.clinic_name}
               </div>
-              <div className="text-xs text-slate-400">{branding.tagline}</div>
+              <div className="text-xs text-pink-100/80">{branding.tagline}</div>
             </div>
           </div>
 
@@ -72,43 +72,43 @@ export default function LoginV2({ onAuthSuccess, onOpenTV }) {
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
               Clinic & Appointment Scheduling System
             </h1>
-            <p className="max-w-xl text-sm leading-relaxed text-slate-400">
+            <p className="max-w-xl text-sm leading-relaxed text-pink-100/80">
               Internal staff workspace for receptionists, doctors, and clinic administrators—handling
               walk-in tokens, scheduled slots, vitals, digital prescriptions, billing, and daily Z-reports.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
-              <UserCog className="mb-2 h-4 w-4 text-teal-400" />
+            <div className="rounded-xl border border-pink-300/20 bg-white/10 backdrop-blur-sm p-3.5">
+              <UserCog className="mb-2 h-4 w-4 text-pink-300" />
               <div className="text-xs font-semibold text-white">Reception Desk</div>
-              <div className="mt-0.5 text-[11px] text-slate-400">Register, book & print Rx</div>
+              <div className="mt-0.5 text-[11px] text-pink-100/75">Register, book & print Rx</div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
-              <Stethoscope className="mb-2 h-4 w-4 text-teal-400" />
+            <div className="rounded-xl border border-pink-300/20 bg-white/10 backdrop-blur-sm p-3.5">
+              <Stethoscope className="mb-2 h-4 w-4 text-pink-300" />
               <div className="text-xs font-semibold text-white">Doctor Desk</div>
-              <div className="mt-0.5 text-[11px] text-slate-400">Diagnosis, meds & revisit</div>
+              <div className="mt-0.5 text-[11px] text-pink-100/75">Diagnosis, meds & revisit</div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
-              <CalendarCheck2 className="mb-2 h-4 w-4 text-teal-400" />
+            <div className="rounded-xl border border-pink-300/20 bg-white/10 backdrop-blur-sm p-3.5">
+              <CalendarCheck2 className="mb-2 h-4 w-4 text-pink-300" />
               <div className="text-xs font-semibold text-white">Zero Double-Book</div>
-              <div className="mt-0.5 text-[11px] text-slate-400">PostgreSQL btree_gist</div>
+              <div className="mt-0.5 text-[11px] text-pink-100/75">PostgreSQL btree_gist</div>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onOpenTV}
-            className="inline-flex items-center gap-2 rounded-xl border border-teal-500/40 bg-teal-500/10 px-4 py-2.5 text-sm font-semibold text-teal-300 transition hover:bg-teal-500/20"
+            className="inline-flex items-center gap-2 rounded-xl border border-pink-300/40 bg-pink-500/20 px-4 py-2.5 text-sm font-semibold text-pink-100 backdrop-blur-sm transition hover:bg-pink-500/30"
           >
             <Tv className="h-4 w-4" /> Open Waiting Room TV Queue Board
           </button>
         </div>
 
         {/* Right staff login card */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl sm:p-8 lg:col-span-6">
+        <div className="rounded-2xl border border-pink-200/80 bg-white p-6 text-slate-900 shadow-2xl sm:p-8 lg:col-span-6">
           <div className="mb-5 flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-pink-100 text-pink-600">
               <LogIn className="h-4 w-4" />
             </div>
             <div>
@@ -134,7 +134,7 @@ export default function LoginV2({ onAuthSuccess, onOpenTV }) {
                 placeholder="staff@clinic.pk"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-teal-600 focus:outline-none"
+                className="w-full rounded-xl border border-pink-200 px-3.5 py-2.5 text-sm focus:border-pink-500 focus:outline-none"
               />
             </div>
 
@@ -148,7 +148,7 @@ export default function LoginV2({ onAuthSuccess, onOpenTV }) {
                   placeholder="Enter password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 py-2.5 pl-3.5 pr-10 text-sm focus:border-teal-600 focus:outline-none"
+                  className="w-full rounded-xl border border-pink-200 py-2.5 pl-3.5 pr-10 text-sm focus:border-pink-500 focus:outline-none"
                 />
                 <button
                   type="button"
@@ -164,15 +164,15 @@ export default function LoginV2({ onAuthSuccess, onOpenTV }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-teal-600 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
+              className="w-full rounded-xl bg-gradient-to-r from-pink-600 to-pink-500 py-2.5 text-sm font-semibold text-white shadow-md shadow-pink-500/25 transition hover:from-pink-700 hover:to-pink-600 disabled:opacity-60"
             >
               {loading ? "Signing in…" : "Sign In to Clinic System"}
             </button>
           </form>
 
-          <div className="mt-5 space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-[11px] text-slate-600">
+          <div className="mt-5 space-y-1.5 rounded-xl border border-pink-200 bg-pink-50/70 px-4 py-3 text-[11px] text-slate-600">
             <div className="flex items-center gap-1.5 font-semibold text-slate-800">
-              <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
+              <ShieldCheck className="h-3.5 w-3.5 text-pink-600" />
               Patients do not need an account
             </div>
             <p>

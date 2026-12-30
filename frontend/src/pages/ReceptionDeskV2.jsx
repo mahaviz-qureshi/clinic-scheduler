@@ -28,9 +28,9 @@ import {
 import PrintSlipModal from "../components/PrintSlipModal";
 
 const STATUS_BADGE = {
-  scheduled: "bg-blue-50 text-blue-700 border-blue-200",
+  scheduled: "bg-pink-50 text-pink-700 border-pink-200",
   completed: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  cancelled: "bg-slate-100 text-slate-600 border-slate-200",
+  cancelled: "bg-pink-100/70 text-slate-600 border-pink-200/80",
   no_show: "bg-amber-50 text-amber-700 border-amber-200",
 };
 
@@ -413,7 +413,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
       )}
 
       {/* Booking Card */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-pink-200/80 bg-white p-5 shadow-sm">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-slate-900">
@@ -427,7 +427,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
             {isPatient && (
               <button
                 onClick={openMyHistory}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-pink-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-pink-50/60"
               >
                 <History className="h-3.5 w-3.5" /> My Visit History
               </button>
@@ -435,7 +435,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
             {canStaffOps && (
               <button
                 onClick={() => setShowNewPatient((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-pink-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-pink-900"
               >
                 <UserPlus className="h-3.5 w-3.5" />
                 {showNewPatient ? "Close Form" : "Register Patient"}
@@ -448,40 +448,40 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
         {canStaffOps && showNewPatient && (
           <form
             onSubmit={handleCreatePatient}
-            className="mb-5 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 md:grid-cols-3"
+            className="mb-5 grid grid-cols-1 gap-3 rounded-xl border border-pink-200/80 bg-pink-50/60 p-4 md:grid-cols-3"
           >
             <input
               required
               placeholder="Full Name *"
               value={newPatient.full_name}
               onChange={(e) => setNewPatient({ ...newPatient, full_name: e.target.value })}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs"
             />
             <input
               type="email"
               placeholder="Email (optional ? auto-generated)"
               value={newPatient.email}
               onChange={(e) => setNewPatient({ ...newPatient, email: e.target.value })}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs"
             />
             <input
               required
               placeholder="Phone (+92-300-...) *"
               value={newPatient.phone}
               onChange={(e) => setNewPatient({ ...newPatient, phone: e.target.value })}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs"
             />
             <input
               required
               type="date"
               value={newPatient.dob}
               onChange={(e) => setNewPatient({ ...newPatient, dob: e.target.value })}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs"
             />
             <select
               value={newPatient.gender}
               onChange={(e) => setNewPatient({ ...newPatient, gender: e.target.value })}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs"
             >
               <option value="male">Male</option>
               <option value="female">Female</option>
@@ -490,7 +490,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
             <select
               value={newPatient.blood_group}
               onChange={(e) => setNewPatient({ ...newPatient, blood_group: e.target.value })}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs"
             >
               {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((bg) => (
                 <option key={bg} value={bg}>
@@ -502,24 +502,24 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
               placeholder="Emergency Contact (optional)"
               value={newPatient.emergency_contact}
               onChange={(e) => setNewPatient({ ...newPatient, emergency_contact: e.target.value })}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs"
             />
             <input
               placeholder="Allergies (e.g., Penicillin)"
               value={newPatient.allergies}
               onChange={(e) => setNewPatient({ ...newPatient, allergies: e.target.value })}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs"
             />
             <input
               placeholder="Chronic Conditions (e.g., Diabetes)"
               value={newPatient.chronic_conditions}
               onChange={(e) => setNewPatient({ ...newPatient, chronic_conditions: e.target.value })}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"
+              className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-xs"
             />
             <div className="md:col-span-3">
               <button
                 type="submit"
-                className="rounded-lg bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700"
+                className="rounded-lg bg-pink-600 px-4 py-2 text-xs font-semibold text-white hover:bg-pink-700"
               >
                 Save Patient to Database
               </button>
@@ -537,9 +537,9 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
               className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                 visitType === opt.id
                   ? opt.id === "emergency"
-                    ? "border-rose-600 bg-rose-600 text-white"
-                    : "border-teal-600 bg-teal-600 text-white"
-                  : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    ? "border-red-600 bg-red-600 text-white"
+                    : "border-pink-600 bg-pink-600 text-white"
+                  : "border-pink-200/80 bg-pink-50/60 text-slate-700 hover:bg-pink-100/70"
               }`}
             >
               {opt.label}
@@ -558,12 +558,12 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                   value={patientSearch}
                   onChange={(e) => setPatientSearch(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && searchPatients()}
-                  className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
+                  className="w-full rounded-lg border border-pink-200 px-2.5 py-2 text-xs"
                 />
                 <button
                   type="button"
                   onClick={() => searchPatients()}
-                  className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 text-slate-600 hover:bg-slate-100"
+                  className="rounded-lg border border-pink-200 bg-pink-50/60 px-2.5 text-slate-600 hover:bg-pink-100/70"
                   title="Search patients"
                 >
                   <Search className="h-3.5 w-3.5" />
@@ -572,7 +572,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
               <select
                 value={selectedPatient}
                 onChange={(e) => setSelectedPatient(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs"
+                className="mt-1.5 w-full rounded-lg border border-pink-200 px-2.5 py-2 text-xs"
               >
                 {patients.map((p) => (
                   <option key={p.patient_id} value={p.patient_id}>
@@ -593,7 +593,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                 const first = id ? doctors.find((d) => String(d.dept_id) === String(id)) : doctors[0];
                 if (first) setSelectedDoctor(String(first.doctor_id));
               }}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-pink-200 px-3 py-2 text-xs"
             >
               <option value="">All Departments</option>
               {departments.map((d) => (
@@ -609,7 +609,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
             <select
               value={selectedDoctor}
               onChange={(e) => setSelectedDoctor(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-pink-200 px-3 py-2 text-xs"
             >
               {filteredDoctors.map((doc) => (
                 <option key={doc.doctor_id} value={doc.doctor_id}>
@@ -628,7 +628,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                   type="date"
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 py-2 pl-8 pr-3 text-xs"
+                  className="w-full rounded-lg border border-pink-200 py-2 pl-8 pr-3 text-xs"
                 />
               </div>
             </div>
@@ -647,7 +647,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
             </span>
           )}
           {followup?.eligible && (
-            <span className="rounded-full border border-teal-300 bg-teal-50 px-2.5 py-0.5 font-semibold text-teal-800">
+            <span className="rounded-full border border-pink-300 bg-pink-50 px-2.5 py-0.5 font-semibold text-pink-800">
               Follow-Up Eligible ({followup.days_since_last}d ago • {followup.discount_pct}% off →{" "}
               {formatPKR(followup.suggested_fee, currency)})
             </span>
@@ -656,7 +656,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
 
         {/* Walk-in/Emergency Action OR Slot Grid */}
         {isInstantToken ? (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-pink-200/80 bg-pink-50/60 p-4">
             <div className="text-xs text-slate-700">
               <strong>{visitType === "emergency" ? "Emergency Priority Token" : "Walk-In Token"}:</strong>{" "}
               Automatically finds the next non-overlapping slot today, checks the patient in immediately,
@@ -668,8 +668,8 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
               onClick={() => handleBook(null)}
               className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white disabled:opacity-60 ${
                 visitType === "emergency"
-                  ? "bg-rose-600 hover:bg-rose-700"
-                  : "bg-teal-600 hover:bg-teal-700"
+                  ? "bg-red-600 hover:bg-red-700"
+                  : "bg-pink-600 hover:bg-pink-700"
               }`}
             >
               <Zap className="h-4 w-4" />
@@ -680,13 +680,13 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
           <div className="mt-4">
             <div className="mb-2 flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-                <Clock className="h-4 w-4 text-teal-600" />
+                <Clock className="h-4 w-4 text-pink-600" />
                 Open Slots ({slots.length})
               </span>
               <button
                 type="button"
                 onClick={() => loadSlots()}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-pink-700 hover:underline"
               >
                 <RefreshCw className="h-3.5 w-3.5" /> Refresh
               </button>
@@ -698,7 +698,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
             ) : slotsLoading ? (
               <p className="text-xs text-slate-500">Checking available slots…</p>
             ) : slots.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-xs text-slate-500">
+              <p className="rounded-xl border border-dashed border-pink-200 bg-pink-50/60 p-4 text-center text-xs text-slate-500">
                 No open slots on this date. Try a weekday shift or another doctor.
               </p>
             ) : (
@@ -709,7 +709,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                     type="button"
                     disabled={busy}
                     onClick={() => handleBook(slot)}
-                    className="rounded-lg border border-teal-200 bg-teal-50 px-2 py-2 text-xs font-semibold text-teal-800 transition hover:bg-teal-600 hover:text-white disabled:opacity-50"
+                    className="rounded-lg border border-pink-200 bg-pink-50 px-2 py-2 text-xs font-semibold text-pink-800 transition hover:bg-pink-600 hover:text-white disabled:opacity-50"
                   >
                     {slot.label}
                   </button>
@@ -721,8 +721,8 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
       </div>
 
       {/* Appointments Table */}
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5">
+      <div className="rounded-2xl border border-pink-200/80 bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-pink-200/80 px-5 py-3.5">
           <h3 className="text-sm font-bold text-slate-900">
             {isPatient ? "My Appointments" : "Appointments & Check-In Queue"}
           </h3>
@@ -740,7 +740,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                   placeholder="Token, patient, doctor..."
                   value={apptSearch}
                   onChange={(e) => setApptSearch(e.target.value)}
-                  className="rounded-lg border border-slate-300 py-1.5 pl-8 pr-2.5 text-xs"
+                  className="rounded-lg border border-pink-200 py-1.5 pl-8 pr-2.5 text-xs"
                 />
               </form>
             )}
@@ -751,8 +751,8 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                   onClick={() => setStatusFilter(st)}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium capitalize ${
                     statusFilter === st
-                      ? "bg-slate-900 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-pink-800 text-white"
+                      : "bg-pink-100/70 text-slate-600 hover:bg-pink-200/70"
                   }`}
                 >
                   {st ? st.replace("_", " ") : "All"}
@@ -764,7 +764,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 uppercase text-slate-500">
+            <thead className="bg-pink-50/60 uppercase text-slate-500">
               <tr>
                 <th className="px-4 py-2.5">Token</th>
                 <th className="px-4 py-2.5">Patient</th>
@@ -775,11 +775,11 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                 <th className="px-4 py-2.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-pink-100">
               {appointments.map((a) => {
                 const vt = VISIT_TYPE_META[a.visit_type] || VISIT_TYPE_META.scheduled;
                 return (
-                  <tr key={a.appointment_id} className="hover:bg-slate-50">
+                  <tr key={a.appointment_id} className="hover:bg-pink-50/60">
                     <td className="px-4 py-2.5">
                       <div className="font-mono font-bold text-slate-900">{a.token_display}</div>
                       <span className={`mt-0.5 inline-block rounded border px-1.5 py-0.5 text-[10px] font-medium ${vt.cls}`}>
@@ -822,7 +822,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                       <div className="inline-flex flex-wrap justify-end gap-1">
                         <button
                           onClick={() => openSlip(a.appointment_id)}
-                          className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 font-medium text-slate-700 hover:bg-slate-100"
+                          className="inline-flex items-center gap-1 rounded border border-pink-200 bg-white px-2 py-1 font-medium text-slate-700 hover:bg-pink-100/70"
                         >
                           <Printer className="h-3 w-3" /> Slip
                         </button>
@@ -847,7 +847,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                             </button>
                             <button
                               onClick={() => handleNoShow(a)}
-                              className="inline-flex items-center gap-1 rounded border border-slate-200 px-2 py-1 text-slate-600 hover:bg-slate-100"
+                              className="inline-flex items-center gap-1 rounded border border-pink-200/80 px-2 py-1 text-slate-600 hover:bg-pink-100/70"
                               title="Mark No-Show"
                             >
                               <UserX className="h-3 w-3" />
@@ -860,7 +860,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                               setCancelTarget(a);
                               setCancelReason("");
                             }}
-                            className="inline-flex items-center gap-1 rounded border border-rose-200 bg-rose-50 px-2 py-1 font-medium text-rose-700 hover:bg-rose-100"
+                            className="inline-flex items-center gap-1 rounded border border-red-200 bg-red-50 px-2 py-1 font-medium text-red-700 hover:bg-rose-100"
                           >
                             <Ban className="h-3 w-3" /> Cancel
                           </button>
@@ -884,7 +884,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
 
       {/* Check-In & Vitals Modal */}
       {checkinTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b071c]/60 p-4">
           <form
             onSubmit={handleCheckInSubmit}
             className="w-full max-w-md space-y-3 rounded-2xl bg-white p-6 shadow-2xl"
@@ -908,14 +908,14 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                 placeholder="BP Systolic (e.g., 120)"
                 value={vitals.bp_systolic}
                 onChange={(e) => setVitals({ ...vitals, bp_systolic: e.target.value })}
-                className="rounded-lg border border-slate-300 px-3 py-2"
+                className="rounded-lg border border-pink-200 px-3 py-2"
               />
               <input
                 type="number"
                 placeholder="BP Diastolic (e.g., 80)"
                 value={vitals.bp_diastolic}
                 onChange={(e) => setVitals({ ...vitals, bp_diastolic: e.target.value })}
-                className="rounded-lg border border-slate-300 px-3 py-2"
+                className="rounded-lg border border-pink-200 px-3 py-2"
               />
               <input
                 type="number"
@@ -923,21 +923,21 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                 placeholder="Temp °F (e.g., 98.6)"
                 value={vitals.temperature_f}
                 onChange={(e) => setVitals({ ...vitals, temperature_f: e.target.value })}
-                className="rounded-lg border border-slate-300 px-3 py-2"
+                className="rounded-lg border border-pink-200 px-3 py-2"
               />
               <input
                 type="number"
                 placeholder="Pulse bpm (e.g., 76)"
                 value={vitals.pulse_bpm}
                 onChange={(e) => setVitals({ ...vitals, pulse_bpm: e.target.value })}
-                className="rounded-lg border border-slate-300 px-3 py-2"
+                className="rounded-lg border border-pink-200 px-3 py-2"
               />
               <input
                 type="number"
                 placeholder="SpO₂ % (e.g., 98)"
                 value={vitals.spo2_pct}
                 onChange={(e) => setVitals({ ...vitals, spo2_pct: e.target.value })}
-                className="rounded-lg border border-slate-300 px-3 py-2"
+                className="rounded-lg border border-pink-200 px-3 py-2"
               />
               <input
                 type="number"
@@ -945,7 +945,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                 placeholder="Weight kg (e.g., 70.5)"
                 value={vitals.weight_kg}
                 onChange={(e) => setVitals({ ...vitals, weight_kg: e.target.value })}
-                className="rounded-lg border border-slate-300 px-3 py-2"
+                className="rounded-lg border border-pink-200 px-3 py-2"
               />
             </div>
             <button
@@ -961,7 +961,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
 
       {/* Cancel Appointment Modal */}
       {cancelTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b071c]/60 p-4">
           <form
             onSubmit={handleCancelSubmit}
             className="w-full max-w-md space-y-3 rounded-2xl bg-white p-6 shadow-2xl"
@@ -984,12 +984,12 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
               placeholder="Cancellation reason (recorded in audit logs)..."
               value={cancelReason}
               onChange={(e) => setCancelReason(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-pink-200 px-3 py-2 text-xs"
             />
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-xl bg-rose-600 py-2.5 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-60"
+              className="w-full rounded-xl bg-red-600 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
             >
               {busy ? "Cancelling…" : "Confirm Cancellation"}
             </button>
@@ -999,9 +999,9 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
 
       {/* Patient Self-History Modal */}
       {myHistory && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#2b071c]/60 p-4">
           <div className="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-2xl">
-            <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3">
+            <div className="mb-4 flex items-center justify-between border-b border-pink-200/80 pb-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900">My Visit History</h3>
                 <p className="text-xs text-slate-500">{myHistory.patient?.full_name}</p>
@@ -1015,17 +1015,17 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
                 <p className="text-center text-xs text-slate-400">No visits recorded yet.</p>
               ) : (
                 myHistory.visits.map((v) => (
-                  <div key={v.appointment_id} className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+                  <div key={v.appointment_id} className="rounded-xl border border-pink-200/80 bg-pink-50/60 p-3 text-xs">
                     <div className="flex justify-between font-semibold text-slate-900">
                       <span>{v.doctor_name} ({v.department_name})</span>
                       <span className="font-mono text-slate-500">{v.token_display}</span>
                     </div>
                     <div className="text-[11px] text-slate-500">{formatDateTimePKT(v.start_time)} • {v.status}</div>
-                    {v.diagnosis && <div className="mt-1 font-medium text-teal-800">Dx: {v.diagnosis}</div>}
+                    {v.diagnosis && <div className="mt-1 font-medium text-pink-800">Dx: {v.diagnosis}</div>}
                     {v.prescriptions?.length > 0 && (
                       <div className="mt-1.5 flex flex-wrap gap-1">
                         {v.prescriptions.map((rx) => (
-                          <span key={rx.prescription_id} className="rounded border border-teal-200 bg-white px-2 py-0.5 text-[10px]">
+                          <span key={rx.prescription_id} className="rounded border border-pink-200 bg-white px-2 py-0.5 text-[10px]">
                             {rx.medicine_name} • {rx.dosage} ({rx.duration_days}d)
                           </span>
                         ))}

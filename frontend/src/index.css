@@ -4,12 +4,40 @@
 
 @layer base {
   body {
-    @apply bg-slate-100 text-slate-900 antialiased;
+    @apply bg-pink-50 text-slate-900 antialiased;
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: #fbcfe8;
+  color: #500724;
+}
+
+.clinic-bg-hero {
+  background:
+    radial-gradient(circle at 16% 18%, rgba(236, 72, 153, 0.34), transparent 42%),
+    radial-gradient(circle at 86% 80%, rgba(244, 114, 182, 0.24), transparent 40%),
+    linear-gradient(135deg, #2d0a1f 0%, #4a0d30 52%, #6d1244 100%);
+}
+
+.clinic-bg-sidebar {
+  background: linear-gradient(180deg, #3b0a27 0%, #4f0e34 55%, #2b071c 100%);
+}
+
+.clinic-bg-tv {
+  background:
+    radial-gradient(circle at 80% 10%, rgba(236, 72, 153, 0.24), transparent 45%),
+    linear-gradient(160deg, #240718 0%, #3d0a28 50%, #2a071b 100%);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.25);
+  border-color: #db2777 !important;
 }
 
 @media print {
