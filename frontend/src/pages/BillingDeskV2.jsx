@@ -597,7 +597,7 @@ export default function BillingDeskV2({ currentUser, branding, onDataChanged }) 
 
       {/* Invoice Management Modal */}
       {detail && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#2b071c]/65 p-4 sm:items-center">
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-pink-200/60 backdrop-blur-sm p-4 sm:items-center">
           <div className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-pink-200/80 bg-pink-50/60 px-5 py-3.5">
               <div>

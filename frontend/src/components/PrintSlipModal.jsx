@@ -141,7 +141,7 @@ export default function PrintSlipModal({
     Number(currentSlip.balance_due || 0) > 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#2b071c]/65 p-4 sm:items-center">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-pink-200/60 backdrop-blur-sm p-4 sm:items-center">
       <div className="w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
         {/* Toolbar (hidden when printing) */}
         <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-pink-200 bg-pink-50/70 px-5 py-3">

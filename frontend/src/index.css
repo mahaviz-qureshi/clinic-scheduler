@@ -19,19 +19,19 @@
 
 .clinic-bg-hero {
   background:
-    radial-gradient(circle at 16% 18%, rgba(236, 72, 153, 0.34), transparent 42%),
-    radial-gradient(circle at 86% 80%, rgba(244, 114, 182, 0.24), transparent 40%),
-    linear-gradient(135deg, #2d0a1f 0%, #4a0d30 52%, #6d1244 100%);
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.85), transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(244, 114, 182, 0.35), transparent 48%),
+    linear-gradient(135deg, #fff1f6 0%, #fce7f3 42%, #fbcfe8 78%, #f9a8d4 100%);
 }
 
 .clinic-bg-sidebar {
-  background: linear-gradient(180deg, #3b0a27 0%, #4f0e34 55%, #2b071c 100%);
+  background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 55%, #f9a8d4 100%);
 }
 
 .clinic-bg-tv {
   background:
-    radial-gradient(circle at 80% 10%, rgba(236, 72, 153, 0.24), transparent 45%),
-    linear-gradient(160deg, #240718 0%, #3d0a28 50%, #2a071b 100%);
+    radial-gradient(circle at 82% 12%, rgba(255, 255, 255, 0.8), transparent 45%),
+    linear-gradient(160deg, #fff5f8 0%, #fce7f3 50%, #fbcfe8 100%);
 }
 
 input:focus, select:focus, textarea:focus {

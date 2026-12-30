@@ -749,7 +749,7 @@ export default function DoctorDeskV2({ currentUser, onDataChanged }) {
 
       {/* Patient Identity Confirmation Modal */}
       {confirmTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b071c]/65 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-pink-200/60 backdrop-blur-sm p-4">
           <div className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2 text-pink-700">

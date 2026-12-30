@@ -884,7 +884,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
 
       {/* Check-In & Vitals Modal */}
       {checkinTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b071c]/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-pink-200/60 backdrop-blur-sm p-4">
           <form
             onSubmit={handleCheckInSubmit}
             className="w-full max-w-md space-y-3 rounded-2xl bg-white p-6 shadow-2xl"
@@ -961,7 +961,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
 
       {/* Cancel Appointment Modal */}
       {cancelTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b071c]/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-pink-200/60 backdrop-blur-sm p-4">
           <form
             onSubmit={handleCancelSubmit}
             className="w-full max-w-md space-y-3 rounded-2xl bg-white p-6 shadow-2xl"
@@ -999,7 +999,7 @@ export default function ReceptionDeskV2({ currentUser, branding, onDataChanged }
 
       {/* Patient Self-History Modal */}
       {myHistory && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#2b071c]/60 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-pink-200/60 backdrop-blur-sm p-4">
           <div className="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between border-b border-pink-200/80 pb-3">
               <div>

@@ -67,32 +67,32 @@ export default function SidebarLayout({
   };
 
   const renderSidebarContent = (isMobile = false) => (
-    <div className="clinic-bg-sidebar flex h-full flex-col text-pink-50">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-4">
+    <div className="clinic-bg-sidebar flex h-full flex-col border-r border-pink-200 text-pink-900">
+      <div className="flex items-center justify-between border-b border-pink-300/60 px-4 py-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 text-white shadow-md shadow-pink-500/30">
             <Activity className="h-5 w-5" />
           </div>
           {(!collapsed || isMobile) && (
             <div className="min-w-0">
-              <div className="truncate text-sm font-bold text-white">
+              <div className="truncate text-sm font-bold text-pink-900">
                 {branding?.clinic_name || "Clinic OS"}
               </div>
-              <div className="truncate text-[10px] text-pink-200/75">PostgreSQL 18.7 • v2.0</div>
+              <div className="truncate text-[10px] text-pink-700">PostgreSQL 18.7 • v2.0</div>
             </div>
           )}
         </div>
         {isMobile ? (
           <button
             onClick={() => setMobileOpen(false)}
-            className="rounded-lg p-1 text-pink-200/80 hover:bg-white/10 hover:text-white"
+            className="rounded-lg p-1 text-pink-700 hover:bg-white/60 hover:text-pink-900"
           >
             <X className="h-5 w-5" />
           </button>
         ) : (
           <button
             onClick={() => setCollapsed((v) => !v)}
-            className="hidden rounded-lg p-1 text-pink-200/80 hover:bg-white/10 hover:text-white lg:inline-flex"
+            className="hidden rounded-lg p-1 text-pink-700 hover:bg-white/60 hover:text-pink-900 lg:inline-flex"
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
@@ -114,8 +114,8 @@ export default function SidebarLayout({
               title={collapsed && !isMobile ? item.label : undefined}
               className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                 active
-                  ? "bg-pink-500/25 text-white ring-1 ring-inset ring-pink-300/40 shadow-sm"
-                  : "text-pink-100/75 hover:bg-white/10 hover:text-white"
+                  ? "bg-pink-600 text-white shadow-md shadow-pink-400/35"
+                  : "text-pink-900/80 hover:bg-white/65 hover:text-pink-700"
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -123,7 +123,7 @@ export default function SidebarLayout({
                 <>
                   <span className="truncate">{item.label}</span>
                   {item.badge > 0 && (
-                    <span className="ml-auto rounded-full bg-pink-400 px-2 py-0.5 text-[10px] font-bold text-[#2b071c]">
+                    <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-pink-700 shadow-sm">
                       {item.badge}
                     </span>
                   )}
@@ -134,10 +134,10 @@ export default function SidebarLayout({
         })}
       </nav>
 
-      <div className="space-y-2 border-t border-white/10 p-3">
+      <div className="space-y-2 border-t border-pink-300/60 p-3">
         <button
           onClick={onOpenTV}
-          className="flex w-full items-center gap-2.5 rounded-xl border border-pink-300/25 bg-white/10 px-3 py-2 text-xs font-semibold text-pink-100 hover:bg-white/15"
+          className="flex w-full items-center gap-2.5 rounded-xl border border-pink-300/80 bg-white/80 px-3 py-2 text-xs font-semibold text-pink-700 shadow-sm hover:bg-white"
         >
           <Tv className="h-4 w-4 shrink-0" />
           {(!collapsed || isMobile) && <span>TV Queue Board</span>}
@@ -149,26 +149,26 @@ export default function SidebarLayout({
             setPwOpen(true);
             setMobileOpen(false);
           }}
-          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-pink-100/75 hover:bg-white/10 hover:text-white"
+          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-pink-900/80 hover:bg-white/65 hover:text-pink-700"
         >
           <KeyRound className="h-4 w-4 shrink-0" />
           {(!collapsed || isMobile) && <span>Change Password</span>}
         </button>
 
-        <div className="flex items-center gap-2.5 rounded-xl bg-white/10 px-2.5 py-2">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-pink-500/35 text-xs font-bold text-white">
+        <div className="flex items-center gap-2.5 rounded-xl border border-pink-200/80 bg-white/75 px-2.5 py-2 shadow-sm">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-pink-600 text-xs font-bold text-white">
             {initials}
           </div>
           {(!collapsed || isMobile) && (
             <div className="min-w-0 flex-1">
-              <div className="truncate text-xs font-semibold text-white">{user?.full_name}</div>
-              <div className="truncate text-[10px] text-pink-200/75">{roleMeta.label}</div>
+              <div className="truncate text-xs font-semibold text-pink-900">{user?.full_name}</div>
+              <div className="truncate text-[10px] text-pink-700">{roleMeta.label}</div>
             </div>
           )}
           <button
             onClick={onLogout}
             title="Sign Out"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-red-500/25 hover:text-red-200"
+            className="rounded-lg p-1.5 text-pink-700 hover:bg-red-100 hover:text-red-700"
           >
             <LogOut className="h-4 w-4" />
           </button>
@@ -192,7 +192,7 @@ export default function SidebarLayout({
       {mobileOpen && (
         <div className="no-print fixed inset-0 z-50 flex lg:hidden">
           <div className="w-72">{renderSidebarContent(true)}</div>
-          <div className="flex-1 bg-[#2b071c]/60" onClick={() => setMobileOpen(false)} />
+          <div className="flex-1 bg-pink-200/60 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
         </div>
       )}
 
@@ -238,7 +238,7 @@ export default function SidebarLayout({
 
       {/* Change Password Modal */}
       {pwOpen && (
-        <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#2b071c]/60 p-4">
+        <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-pink-200/60 backdrop-blur-sm p-4">
           <form
             onSubmit={handlePasswordChange}
             className="w-full max-w-md space-y-3 rounded-2xl bg-white p-6 shadow-2xl"
