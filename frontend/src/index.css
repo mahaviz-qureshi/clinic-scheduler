@@ -19,9 +19,9 @@
 
 .clinic-bg-hero {
   background:
-    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.85), transparent 45%),
-    radial-gradient(circle at 88% 82%, rgba(244, 114, 182, 0.35), transparent 48%),
-    linear-gradient(135deg, #fff1f6 0%, #fce7f3 42%, #fbcfe8 78%, #f9a8d4 100%);
+    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.95), transparent 45%),
+    radial-gradient(circle at 90% 18%, rgba(251, 207, 232, 0.55), transparent 48%),
+    linear-gradient(180deg, #fff9fb 0%, #fff1f6 52%, #fce7f3 100%);
 }
 
 .clinic-bg-sidebar {
@@ -29,9 +29,13 @@
 }
 
 .clinic-bg-tv {
-  background:
-    radial-gradient(circle at 82% 12%, rgba(255, 255, 255, 0.8), transparent 45%),
-    linear-gradient(160deg, #fff5f8 0%, #fce7f3 50%, #fbcfe8 100%);
+  background-color: #fff5f8;
+  background-image:
+    linear-gradient(160deg, rgba(255, 245, 248, 0.86) 0%, rgba(252, 231, 243, 0.80) 55%, rgba(251, 207, 232, 0.72) 100%),
+    url("/clinic-hero.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 input:focus, select:focus, textarea:focus {
