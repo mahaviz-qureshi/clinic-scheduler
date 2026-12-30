@@ -46,7 +46,7 @@ export default function PrintSlipModal({
   if (!currentSlip) return null;
 
   const clinic = currentSlip.clinic || {
-    clinic_name: "City Care Clinic & Diagnostics",
+    clinic_name: "DigiHealth",
     tagline: "Outpatient Consultation & Digital Prescription Center",
     address: "",
     phone: "",

@@ -40,7 +40,7 @@ ALTER TABLE medical_records
 -- 2) White-label clinic settings & business rules (singleton row)
 CREATE TABLE IF NOT EXISTS clinic_settings (
   setting_id SMALLINT PRIMARY KEY DEFAULT 1 CHECK (setting_id = 1),
-  clinic_name TEXT NOT NULL DEFAULT 'City Care Clinic & Diagnostics',
+  clinic_name TEXT NOT NULL DEFAULT 'DigiHealth',
   tagline TEXT NOT NULL DEFAULT 'Outpatient Consultation & Digital Prescription Center',
   address TEXT NOT NULL DEFAULT 'Main Mansehra Road, Abbottabad',
   phone TEXT NOT NULL DEFAULT '+92-992-000000',

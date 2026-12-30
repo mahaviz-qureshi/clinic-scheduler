@@ -42,7 +42,7 @@ export default function App() {
     defaultRouteForRole(getStoredAuth()?.user?.role)
   );
   const [branding, setBranding] = useState({
-    clinic_name: "City Care Clinic & Diagnostics",
+    clinic_name: "DigiHealth",
     tagline: "Outpatient Consultation & Digital Prescription Center",
     currency: "PKR",
   });
