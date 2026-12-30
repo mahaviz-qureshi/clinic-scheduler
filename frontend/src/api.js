@@ -8,7 +8,7 @@ export function onAuthExpired(handler) {
 
 export function getStoredAuth() {
   try {
-    const raw = localStorage.getItem(AUTH_KEY);
+    const raw = sessionStorage.getItem(AUTH_KEY);
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -22,12 +22,12 @@ export function setStoredAuth(payload) {
     access_token: payload.access_token || null,
     refresh_token: payload.refresh_token || null,
   };
-  localStorage.setItem(AUTH_KEY, JSON.stringify(session));
+  sessionStorage.setItem(AUTH_KEY, JSON.stringify(session));
 }
 
 export function clearStoredAuth() {
-  localStorage.removeItem(AUTH_KEY);
-  localStorage.removeItem("clinic_auth");
+  sessionStorage.removeItem(AUTH_KEY);
+  sessionStorage.removeItem("clinic_auth");
 }
 
 async function tryRefreshToken() {
